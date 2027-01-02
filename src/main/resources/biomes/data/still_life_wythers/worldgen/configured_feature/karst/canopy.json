@@ -1,0 +1,44 @@
+{
+  "type": "minecraft:random_selector",
+  "config": {
+    "features": [
+      {
+        "chance": 0.14,
+        "feature": "still_life:pf_foliage/trees/mahogany_large"
+      },
+      {
+        "chance": 0.14,
+        "feature": "still_life:pf_foliage/trees/mahogany"
+      },
+      {
+        "chance": 0.36,
+        "feature": "still_life_wythers:karst/tree_ancient_dark_oak"
+      },
+      {
+        "chance": 0.42,
+        "feature": "still_life:pf_foliage/trees/live_oak"
+      },
+      {
+        "chance": 0.28,
+        "feature": "still_life_wythers:karst/tree_teak"
+      },
+      {
+        "chance": 0.28,
+        "feature": "still_life_wythers:karst/tree_rosewood"
+      },
+      {
+        "chance": 0.33,
+        "feature": "still_life_wythers:karst/tree_kapok_cocoa"
+      },
+      {
+        "chance": 0.45,
+        "feature": "still_life_wythers:karst/tree_mega_jungle_cocoa"
+      },
+      {
+        "chance": 0.25,
+        "feature": "still_life_wythers:karst/tree_kapok"
+      }
+    ],
+    "default": "still_life_wythers:karst/tree_ancient_dark_oak"
+  }
+}

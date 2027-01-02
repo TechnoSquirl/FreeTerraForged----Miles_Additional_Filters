@@ -1,0 +1,51 @@
+{
+  "feature": "still_life:cf_foliage/groups/tropical_shrubs",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 15
+    },
+    {
+      "type": "minecraft:count",
+      "count": 2
+    },
+    {
+      "type": "minecraft:noise_based_count",
+      "noise_to_count_ratio": 7,
+      "noise_factor": 270,
+      "noise_offset": 1.0
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:surface_water_depth_filter",
+      "max_water_depth": 0
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR"
+    },
+    {
+      "type": "stilllife_ftf_bridge:terrain",
+      "max_slope": 0.8,
+      "avoid_talus": [
+        "fresh",
+        "rock"
+      ],
+      "faces": [
+        "open",
+        "ledge"
+      ],
+      "treeline": [
+        -10.0,
+        4.0
+      ],
+      "treeline_ragged": 10.0,
+      "treeline_shelter": 15.0
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

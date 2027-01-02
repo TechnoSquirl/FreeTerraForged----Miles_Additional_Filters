@@ -1,0 +1,13 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "wythers:savanna",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:thornveld",
+   "required": false
+  }
+ ]
+}

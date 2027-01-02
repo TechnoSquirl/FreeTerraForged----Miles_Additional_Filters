@@ -1,0 +1,12 @@
+{
+ "values": [
+  {
+   "id": "wythers:badlands",
+   "required": false
+  },
+  {
+   "id": "wythers:eroded_badlands",
+   "required": false
+  }
+ ]
+}

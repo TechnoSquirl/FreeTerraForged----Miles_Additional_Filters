@@ -1,0 +1,153 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "natures_spirit"
+  },
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "still_life_naturalized"
+  },
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "vanillabackport"
+  },
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "stilllife_ftf_bridge"
+  }
+ ],
+ "feature": {
+  "type": "minecraft:tree",
+  "config": {
+   "decorators": [],
+   "dirt_provider": {
+    "type": "minecraft:simple_state_provider",
+    "state": {
+     "Name": "minecraft:dirt"
+    }
+   },
+   "foliage_placer": {
+    "type": "minecraft:spruce_foliage_placer",
+    "radius": {
+     "type": "minecraft:uniform",
+     "min_inclusive": 2,
+     "max_inclusive": 3
+    },
+    "offset": {
+     "type": "minecraft:uniform",
+     "min_inclusive": 0,
+     "max_inclusive": 2
+    },
+    "trunk_height": {
+     "type": "minecraft:uniform",
+     "min_inclusive": 2,
+     "max_inclusive": 5
+    }
+   },
+   "foliage_provider": {
+    "type": "minecraft:simple_state_provider",
+    "state": {
+     "Name": "natures_spirit:yellow_maple_leaves",
+     "Properties": {
+      "distance": "7",
+      "persistent": "false",
+      "waterlogged": "false"
+     }
+    }
+   },
+   "force_dirt": false,
+   "ignore_vines": true,
+   "minimum_size": {
+    "type": "minecraft:two_layers_feature_size",
+    "limit": 2,
+    "lower_size": 0,
+    "upper_size": 2
+   },
+   "trunk_placer": {
+    "type": "minecraft:straight_trunk_placer",
+    "base_height": 13,
+    "height_rand_a": 4,
+    "height_rand_b": 4
+   },
+   "trunk_provider": {
+    "type": "minecraft:simple_state_provider",
+    "state": {
+     "Name": "minecraft:spruce_log",
+     "Properties": {
+      "axis": "y"
+     }
+    }
+   }
+  }
+ },
+ "placement": [
+  {
+   "type": "minecraft:noise_threshold_count",
+   "noise_level": -0.3,
+   "below_noise": 0,
+   "above_noise": 11
+  },
+  {
+   "type": "minecraft:rarity_filter",
+   "chance": 5
+  },
+  {
+   "type": "minecraft:in_square"
+  },
+  {
+   "type": "minecraft:surface_water_depth_filter",
+   "max_water_depth": 0
+  },
+  {
+   "type": "minecraft:heightmap",
+   "heightmap": "OCEAN_FLOOR"
+  },
+  {
+   "type": "stilllife_ftf_bridge:terrain",
+   "max_slope": 0.65,
+   "avoid_chutes": true,
+   "ridge_thinning": 0.4,
+   "wind_thinning": 0.25,
+   "treeline": [
+    -145.0,
+    -80.0
+   ],
+   "avoid_talus": [
+    "fresh",
+    "rock"
+   ],
+   "faces": [
+    "open",
+    "ledge"
+   ],
+   "treeline_shelter": 25.0,
+   "treeline_sun": 30.0,
+   "treeline_wind": 15.0,
+   "treeline_ragged": 12.0,
+   "treeline_ragged_size": 28.0,
+   "clearings": 0.0,
+   "regional_mix": 0.4,
+   "mix_salt": 41
+  },
+  {
+   "type": "additional_terrain:wood",
+   "size": 1
+  },
+  {
+   "type": "minecraft:biome"
+  },
+  {
+   "type": "minecraft:block_predicate_filter",
+   "predicate": {
+    "type": "minecraft:would_survive",
+    "state": {
+     "Name": "minecraft:oak_sapling",
+     "Properties": {
+      "stage": "0"
+     }
+    }
+   }
+  }
+ ]
+}

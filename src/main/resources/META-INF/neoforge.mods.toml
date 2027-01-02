@@ -1,0 +1,41 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mixins]]
+    config = "additional_terrain.mixins.json"
+
+[[mods]]
+    modId="additional_terrain"
+    displayName="Additional Terrain"
+    version="${version}"
+    description="Additional terrain types and features for FreeTerraForged, and our biomes beside Still Life's."
+
+[[dependencies.additional_terrain]]
+    modId="freeterraforged"
+    type="required"
+    versionRange="[1.0.0090,)"
+    ordering="AFTER"
+    side="BOTH"
+
+# our biomes' data and edits come after Still Life's (as the old add-on's did), where it is installed
+[[dependencies.additional_terrain]]
+    modId="mr_still_life"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.additional_terrain]]
+    modId="neoforge"
+    type="required"
+    versionRange="[21.1,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.additional_terrain]]
+    modId="minecraft"
+    type="required"
+    versionRange="[1.21.1,1.21.2)"
+    ordering="NONE"
+    side="BOTH"

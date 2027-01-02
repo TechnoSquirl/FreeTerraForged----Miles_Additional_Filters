@@ -1,0 +1,80 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "natures_spirit"
+  },
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "still_life_naturalized"
+  },
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "vanillabackport"
+  },
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "stilllife_ftf_bridge"
+  }
+ ],
+ "feature": "still_life:cf_foliage/trees/fallen/fallen_oak_log",
+ "placement": [
+  {
+   "type": "minecraft:rarity_filter",
+   "chance": 2
+  },
+  {
+   "type": "minecraft:in_square"
+  },
+  {
+   "type": "minecraft:surface_water_depth_filter",
+   "max_water_depth": 0
+  },
+  {
+   "type": "minecraft:heightmap",
+   "heightmap": "OCEAN_FLOOR"
+  },
+  {
+   "type": "stilllife_ftf_bridge:terrain",
+   "max_slope": 0.65,
+   "avoid_chutes": true,
+   "ridge_thinning": 0.4,
+   "wind_thinning": 0.25,
+   "treeline": [
+    -145.0,
+    -80.0
+   ],
+   "avoid_talus": [
+    "fresh",
+    "rock"
+   ],
+   "faces": [
+    "open",
+    "ledge"
+   ],
+   "treeline_shelter": 25.0,
+   "treeline_sun": 30.0,
+   "treeline_wind": 15.0,
+   "treeline_ragged": 12.0,
+   "treeline_ragged_size": 28.0,
+   "clearings": 0.1,
+   "regional_mix": 0.4,
+   "mix_salt": 583
+  },
+  {
+   "type": "minecraft:biome"
+  },
+  {
+   "type": "minecraft:block_predicate_filter",
+   "predicate": {
+    "type": "minecraft:would_survive",
+    "state": {
+     "Name": "minecraft:oak_sapling",
+     "Properties": {
+      "stage": "0"
+     }
+    }
+   }
+  }
+ ]
+}

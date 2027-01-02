@@ -1,0 +1,13 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "wythers:savanna_plateau",
+   "required": false
+  },
+  {
+   "id": "wythers:windswept_gravelly_hills",
+   "required": false
+  }
+ ]
+}

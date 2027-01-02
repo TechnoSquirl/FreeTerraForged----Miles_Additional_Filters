@@ -1,0 +1,73 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "wythers:cherry_grove",
+   "required": false
+  },
+  {
+   "id": "wythers:meadow",
+   "required": false
+  },
+  {
+   "id": "wythers:savanna_plateau",
+   "required": false
+  },
+  {
+   "id": "wythers:snowy_slopes",
+   "required": false
+  },
+  {
+   "id": "wythers:windswept_forest",
+   "required": false
+  },
+  {
+   "id": "wythers:windswept_gravelly_hills",
+   "required": false
+  },
+  {
+   "id": "wythers:windswept_hills",
+   "required": false
+  },
+  {
+   "id": "wythers:windswept_savanna",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:blossom_dell",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:heather_moor",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:golden_larchwood",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:rustcrest_hills",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:standing_stone_downs",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:wildvine_hills",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:whispering_plains",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:jadeleaf_highlands",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:silvergold_meadow",
+   "required": false
+  }
+ ]
+}

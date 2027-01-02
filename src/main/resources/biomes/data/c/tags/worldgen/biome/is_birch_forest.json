@@ -1,0 +1,17 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "wythers:birch_forest",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:moonpool_glade",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:pale_spire_wood",
+   "required": false
+  }
+ ]
+}

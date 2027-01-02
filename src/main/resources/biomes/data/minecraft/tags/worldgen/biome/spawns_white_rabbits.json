@@ -1,0 +1,21 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "wythers:ice_spikes",
+   "required": false
+  },
+  {
+   "id": "wythers:snowy_plains",
+   "required": false
+  },
+  {
+   "id": "wythers:snowy_slopes",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:crimson_tundra",
+   "required": false
+  }
+ ]
+}

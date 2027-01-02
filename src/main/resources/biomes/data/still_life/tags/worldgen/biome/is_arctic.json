@@ -1,0 +1,25 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "wythers:grove",
+   "required": false
+  },
+  {
+   "id": "wythers:ice_spikes",
+   "required": false
+  },
+  {
+   "id": "wythers:snowy_taiga",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:silverfrost_wood",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:snowpetal_glades",
+   "required": false
+  }
+ ]
+}

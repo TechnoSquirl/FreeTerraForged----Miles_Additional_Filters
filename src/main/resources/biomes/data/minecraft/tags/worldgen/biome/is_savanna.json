@@ -1,0 +1,17 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "wythers:savanna",
+   "required": false
+  },
+  {
+   "id": "wythers:savanna_plateau",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:thornveld",
+   "required": false
+  }
+ ]
+}

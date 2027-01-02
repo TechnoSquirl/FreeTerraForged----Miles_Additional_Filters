@@ -1,0 +1,10 @@
+.gradle/
+build/
+run/
+.superpowers/
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+libs/
+
+# files of other mods, and biomes adapted from them (Wythers CC BY-NC-ND, Still Life all rights reserved): never published, built in where present
+local/

@@ -1,0 +1,17 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "wythers:savanna_plateau",
+   "required": false
+  },
+  {
+   "id": "wythers:windswept_savanna",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:jadeleaf_highlands",
+   "required": false
+  }
+ ]
+}

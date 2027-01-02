@@ -1,0 +1,57 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "wythers:bamboo_jungle",
+   "required": false
+  },
+  {
+   "id": "wythers:jungle",
+   "required": false
+  },
+  {
+   "id": "wythers:mangrove_swamp",
+   "required": false
+  },
+  {
+   "id": "wythers:sparse_jungle",
+   "required": false
+  },
+  {
+   "id": "wythers:swamp",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:tower_karst",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:karst_valley",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:orchid_jungle",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:jacaranda_savanna",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:willowmere",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:thunderfern_jungle",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:jadeleaf_highlands",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:mangrove_mire",
+   "required": false
+  }
+ ]
+}

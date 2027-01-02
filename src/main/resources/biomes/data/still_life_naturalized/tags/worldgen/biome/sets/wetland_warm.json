@@ -1,0 +1,12 @@
+{
+ "values": [
+  {
+   "id": "wythers:mangrove_swamp",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:mangrove_mire",
+   "required": false
+  }
+ ]
+}

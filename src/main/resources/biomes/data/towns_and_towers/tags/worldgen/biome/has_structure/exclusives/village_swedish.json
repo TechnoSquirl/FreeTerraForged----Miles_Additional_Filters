@@ -1,0 +1,29 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "wythers:old_growth_birch_forest",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:ancient_mosswood",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:greypine_wood",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:giantfern_wilds",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:stonepine_crags",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:hollowmoor_wood",
+   "required": false
+  }
+ ]
+}

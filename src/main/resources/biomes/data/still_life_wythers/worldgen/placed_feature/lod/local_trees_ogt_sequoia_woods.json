@@ -1,0 +1,93 @@
+{
+ "feature": {
+  "type": "additional_terrain:lod_tree",
+  "config": {
+   "decorators": [],
+   "ignore_vines": true,
+   "force_dirt": false,
+   "dirt_provider": {
+    "state": {
+     "Properties": {
+      "axis": "y"
+     },
+     "Name": "minecraft:stripped_acacia_log"
+    },
+    "type": "minecraft:simple_state_provider"
+   },
+   "minimum_size": {
+    "type": "minecraft:two_layers_feature_size",
+    "limit": 1,
+    "lower_size": 1,
+    "upper_size": 2
+   },
+   "trunk_provider": {
+    "state": {
+     "Properties": {
+      "axis": "y"
+     },
+     "Name": "minecraft:stripped_acacia_log"
+    },
+    "type": "minecraft:simple_state_provider"
+   },
+   "trunk_placer": {
+    "type": "minecraft:giant_trunk_placer",
+    "base_height": 20,
+    "height_rand_a": 4,
+    "height_rand_b": 8
+   },
+   "foliage_provider": {
+    "state": {
+     "Properties": {
+      "axis": "y"
+     },
+     "Name": "minecraft:stripped_acacia_log"
+    },
+    "type": "minecraft:simple_state_provider"
+   },
+   "foliage_placer": {
+    "type": "minecraft:jungle_foliage_placer",
+    "radius": 3,
+    "offset": 0,
+    "height": 2
+   }
+  }
+ },
+ "placement": [
+  {
+   "type": "minecraft:noise_based_count",
+   "noise_to_count_ratio": 1,
+   "noise_factor": 1000,
+   "noise_offset": -0.5
+  },
+  {
+   "count": {
+    "distribution": [
+     {
+      "data": 1,
+      "weight": 5
+     },
+     {
+      "data": 2,
+      "weight": 3
+     }
+    ],
+    "type": "minecraft:weighted_list"
+   },
+   "type": "minecraft:count"
+  },
+  {
+   "type": "minecraft:rarity_filter",
+   "chance": 2
+  },
+  {
+   "type": "minecraft:in_square"
+  },
+  {
+   "type": "minecraft:heightmap",
+   "heightmap": "WORLD_SURFACE_WG"
+  },
+  {
+   "type": "minecraft:biome"
+  }
+ ]
+}

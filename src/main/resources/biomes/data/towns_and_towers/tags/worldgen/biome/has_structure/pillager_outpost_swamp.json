@@ -1,0 +1,13 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "wythers:swamp",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:willowmere",
+   "required": false
+  }
+ ]
+}

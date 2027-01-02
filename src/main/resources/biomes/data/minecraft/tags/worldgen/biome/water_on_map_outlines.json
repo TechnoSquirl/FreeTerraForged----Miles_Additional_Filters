@@ -1,0 +1,25 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "wythers:mangrove_swamp",
+   "required": false
+  },
+  {
+   "id": "wythers:swamp",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:karst_valley",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:willowmere",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:mangrove_mire",
+   "required": false
+  }
+ ]
+}

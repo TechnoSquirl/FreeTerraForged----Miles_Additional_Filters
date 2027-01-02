@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:random_selector",
+  "config": {
+    "features": [
+      {
+        "chance": 0.3,
+        "feature": "still_life_wythers:karst/tree_jungle_palm_inland"
+      },
+      {
+        "chance": 0.2,
+        "feature": "still_life_wythers:karst/tree_pandanus_inland"
+      },
+      {
+        "chance": 0.3,
+        "feature": "still_life_wythers:karst/tree_jungle_mangrove_inland"
+      },
+      {
+        "chance": 0.2,
+        "feature": "still_life_wythers:karst/tree_bamboo_palm"
+      }
+    ],
+    "default": "still_life_wythers:karst/tree_jungle"
+  }
+}

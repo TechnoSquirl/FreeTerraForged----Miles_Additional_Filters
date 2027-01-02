@@ -1,0 +1,21 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "wythers:badlands",
+   "required": false
+  },
+  {
+   "id": "wythers:eroded_badlands",
+   "required": false
+  },
+  {
+   "id": "wythers:wooded_badlands",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:sunstone_garden",
+   "required": false
+  }
+ ]
+}

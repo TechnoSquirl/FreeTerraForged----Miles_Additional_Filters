@@ -1,0 +1,89 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "wythers:birch_forest",
+   "required": false
+  },
+  {
+   "id": "wythers:dark_forest",
+   "required": false
+  },
+  {
+   "id": "wythers:flower_forest",
+   "required": false
+  },
+  {
+   "id": "wythers:forest",
+   "required": false
+  },
+  {
+   "id": "wythers:old_growth_birch_forest",
+   "required": false
+  },
+  {
+   "id": "wythers:windswept_forest",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:bluebell_wood",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:ancient_mosswood",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:golden_larchwood",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:rustcrest_hills",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:witherglade",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:greypine_wood",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:wildvine_hills",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:duskleaf_forest",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:giantfern_wilds",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:whispering_plains",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:stonepine_crags",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:moonpool_glade",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:pale_spire_wood",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:hollowmoor_wood",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:faewood_hollow",
+   "required": false
+  }
+ ]
+}

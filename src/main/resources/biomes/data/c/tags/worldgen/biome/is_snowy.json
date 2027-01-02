@@ -1,0 +1,37 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "wythers:frozen_peaks",
+   "required": false
+  },
+  {
+   "id": "wythers:grove",
+   "required": false
+  },
+  {
+   "id": "wythers:jagged_peaks",
+   "required": false
+  },
+  {
+   "id": "wythers:snowy_plains",
+   "required": false
+  },
+  {
+   "id": "wythers:snowy_slopes",
+   "required": false
+  },
+  {
+   "id": "wythers:snowy_taiga",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:silverfrost_wood",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:snowpetal_glades",
+   "required": false
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "wythers:bamboo_jungle",
+   "required": false
+  },
+  {
+   "id": "wythers:jungle",
+   "required": false
+  },
+  {
+   "id": "wythers:sparse_jungle",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:tower_karst",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:orchid_jungle",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:thunderfern_jungle",
+   "required": false
+  }
+ ]
+}

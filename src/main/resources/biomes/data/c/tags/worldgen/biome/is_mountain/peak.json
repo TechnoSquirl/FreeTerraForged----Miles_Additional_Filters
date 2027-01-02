@@ -1,0 +1,17 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "wythers:frozen_peaks",
+   "required": false
+  },
+  {
+   "id": "wythers:jagged_peaks",
+   "required": false
+  },
+  {
+   "id": "wythers:stony_peaks",
+   "required": false
+  }
+ ]
+}

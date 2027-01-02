@@ -1,0 +1,16 @@
+{
+ "values": [
+  {
+   "id": "still_life_wythers:ancient_mosswood",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:wildvine_hills",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:giantfern_wilds",
+   "required": false
+  }
+ ]
+}

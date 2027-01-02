@@ -1,0 +1,89 @@
+package addterrain.stack;
+
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import addterrain.arches.ArchNoise;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+/** Where a beach's sand gives way to the grass behind it (the user, world 63, 97177 391: a clean line; wanted as at 96332 1066). */
+class BeachesTest {
+   /** A flat low coast, its shore at x = 0, the land west of it. */
+   private static float land(double x, double z) {
+      return (float) (x < 0 ? Math.min(3.0, 0.6 - 0.02 * x) : -0.3 * x);
+   }
+
+   private static final Shore SHORE = new Shore(BeachesTest::land, (x, z) -> 0.0);
+   private final Beaches beaches = new Beaches(31L, BeachesTest::land, SHORE, (x, z) -> -1.0);
+
+   private boolean sand(int x, int z) {
+      return !Double.isNaN(this.beaches.sand(x, z, (float) Math.round(land(x, z))));
+   }
+
+   @Test
+   @DisplayName("Behind a broad beach sand and grass run into each other: tongues and bays, a speckled edge, patches, no line")
+   void raggedEdge() {
+      int rows = 0, mixed = 0, steps = 0, turns = 0;
+      double spread = 0;
+      int windows = 0;
+      for (int z0 = 0; z0 < 60000 && windows < 40; z0 += 64) {
+         boolean wide = true;
+         for (int z = z0; z < z0 + 64; z += 16) {
+            wide &= this.beaches.broad(-20, z) > 26.0;
+         }
+         if (!wide) {
+            continue;
+         }
+         windows++;
+         double sum = 0, sq = 0;
+         for (int z = z0; z < z0 + 64; z++, rows++) {
+            int first = 0, last = 0;
+            for (int x = -2; x > -100; x--) {
+               boolean s = this.sand(x, z);
+               first = first == 0 && !s ? -x : first;
+               last = s ? -x : last;
+               turns += s != this.sand(x - 1, z) ? 1 : 0;
+            }
+            mixed += last - first;
+            sum += first;
+            sq += first * (double) first;
+         }
+         spread += Math.sqrt(Math.max(0.0, sq / 64 - sum / 64 * (sum / 64)));
+      }
+      System.out.printf("SANDEDGE %d rows: mixed over %.1f blocks, %.1f changes a row, the edge wanders by %.1f%n", rows, mixed / (double) rows, turns / (double) rows, spread / windows);
+      assertTrue(rows > 1000, "rows " + rows);
+      assertTrue(mixed > 6.0 * rows && mixed < 26.0 * rows, "mixed over " + mixed / (double) rows);
+      assertTrue(turns > 2.2 * rows && turns < 9.0 * rows, "changes " + turns / (double) rows);
+      assertTrue(spread / windows > 3.0, "wanders by " + spread / windows);
+   }
+
+   @Test
+   @DisplayName("By the water a broad beach is all sand")
+   void wholeByTheWater() {
+      int bare = 0, n = 0;
+      for (int z = 0; z < 60000; z += 7) {
+         if (this.beaches.broad(-8, z) > 26.0) {
+            for (int x = -1; x > -10; x--, n++) {
+               bare += this.sand(x, z) ? 0 : 1;
+            }
+         }
+      }
+      assertTrue(n > 1000 && bare * 200 < n, bare + " bare of " + n);
+   }
+
+   @Test
+   @DisplayName("Dry land level with the water has the same ragged edge (world 63, 97188 400: cut off 40 blocks in)")
+   void levelWithTheWater() {
+      int rows = 0, same = 0;
+      for (int z = 0; z < 60000; z += 3) {
+         if (this.beaches.broad(-20, z) < 26.0) {
+            continue;
+         }
+         rows++;
+         for (int x = -25; x > -60; x--) {
+            same += Double.isNaN(this.beaches.sand(x, z, 0.0F)) == Double.isNaN(this.beaches.sand(x, z, 1.0F)) ? 1 : 0;
+         }
+      }
+      assertTrue(rows > 300 && same > 0.98 * 35 * rows, same / 35.0 / rows + " the same");
+   }
+}

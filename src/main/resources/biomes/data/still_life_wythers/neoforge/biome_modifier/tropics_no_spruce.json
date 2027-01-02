@@ -1,0 +1,15 @@
+{
+  "type": "neoforge:remove_features",
+  "biomes": "#still_life_wythers:tropics_no_spruce",
+  "features": [
+    "stilllife_ftf_bridge:treeline_clumps",
+    "stilllife_ftf_bridge:treeline_singles",
+    "stilllife_ftf_bridge:krummholz",
+    "stilllife_ftf_bridge:talus_pioneers",
+    "stilllife_ftf_bridge:talus_pioneers_toe",
+    "stilllife_ftf_bridge:ledge_shrubs"
+  ],
+  "steps": [
+    "vegetal_decoration"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "wythers:cherry_grove",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:heather_moor",
+   "required": false
+  }
+ ]
+}

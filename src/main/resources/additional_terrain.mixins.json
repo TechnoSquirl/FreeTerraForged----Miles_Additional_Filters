@@ -1,0 +1,48 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "addterrain.mixin",
+  "plugin": "addterrain.guard.SoftMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "CoastLandIsLand_CellSamplerMixin",
+    "DeepMonuments_OceanMonumentMixin",
+    "PackOrder_MinecraftServerMixin",
+    "StrongholdsInBackground_ConcentricRingsMixin",
+    "StrongholdsInBackground_StructureStateMixin",
+    "VillageFit_ChunkGeneratorMixin",
+    "VillageFit_JigsawPlacementMixin",
+    "VillageFit_StructureMixin",
+    "Terrain_CellSamplerCacheMixin",
+    "Terrain_ChunkGeneratorMixin",
+    "Terrain_GeneratorContextMixin",
+    "Terrain_HeightmapMixin", "Terrain_UpliftContinentGeneratorMixin",
+    "biomes.CoastLandIsLand_ExecutableMixin", "biomes.CoastLandIsLand_ShoreMixin",
+    "biomes.OurBiomes_SelectionMixin",
+    "biomes.OurBiomes_ExecutableMixin", "biomes.ColumnBiomes_ChunkAccessMixin", "biomes.ColumnBiomes_ExecutableMixin",
+    "biomes.OurBiomes_RegistryDataLoaderMixin",
+    "biomes.OurBiomes_ChunkLightMixin",
+    "biomes.Bridge_IslandMixin",
+    "biomes.Bridge_SurveyMixin", "biomes.Bridge_MesaMixin", "biomes.Bridge_ShoresMixin", "biomes.OurBiomes_KarstMixin",
+    "SeaArches_ChunkGeneratorMixin",
+    "SeaArches_StrataSourceMixin",
+    "SeaArches_HeightmapMixin", "SeaArches_GlacierAccess", "SeaArches_MeltMixin", "SeaArches_DripstoneMixin", "SeaArches_ConfiguredFeatureMixin",
+    "Glaciers_NoiseChunkGeneratorMixin",
+    "Glaciers_ChunkGeneratorMixin",
+    "FtfGlaciers_TilesMixin",
+    "FtfGlaciers_GlaciersMixin",
+    "FtfFalls_TerrainFiltersMixin", "FtfFalls_FallCarverMixin", "FtfFalls_CliffMixin",
+    "FtfFalls_FallRocksMixin", "FtfRivers_VoronoiRiverGeneratorMixin", "RiverPlan_HydrologySolverMixin", "RiverPlan_TallFallsMixin", "RiverPlan_GlaciersMixin", "RiverPlan_GroundMixin", "RiverPlan_OpenSeaMixin", "RiverPlan_HydrologyGroundingMixin", "FtfRivers_SurfaceSystemMixin", "FtfRivers_ScreeFeatureMixin", "Terrain_ScreeFeatureMixin", "FtfRivers_DiskFeatureMixin", "SeaArches_DiskFeatureMixin",
+    "BridgeSnow_DecorateSnowMixin"
+  ],
+  "client": [
+    "Menu_CreateWorldScreenAccessor",
+    "Menu_CreateWorldScreenMixin",
+    "Menu_LinkedPageScreenMixin",
+    "Menu_PresetConfigScreenMixin",
+    "Menu_FTFWorldPresetDataPacksMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

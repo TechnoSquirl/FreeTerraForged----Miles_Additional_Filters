@@ -1,0 +1,29 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "wythers:plains",
+   "required": false
+  },
+  {
+   "id": "wythers:sunflower_plains",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:poppy_downs",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:hearthmeadow",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:amber_fields",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:windspire_grasslands",
+   "required": false
+  }
+ ]
+}

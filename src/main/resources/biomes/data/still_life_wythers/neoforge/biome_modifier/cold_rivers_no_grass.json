@@ -1,0 +1,1 @@
+{"type": "neoforge:remove_features", "biomes": ["still_life:arctic_river"], "features": ["still_life:pf_foliage/ground/grass_normal_tall", "still_life:pf_foliage/ground/grass_normal", "still_life:pf_foliage/ground/seagrass"], "steps": ["vegetal_decoration"]}

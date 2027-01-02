@@ -1,0 +1,21 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "wythers:ice_spikes",
+   "required": false
+  },
+  {
+   "id": "wythers:windswept_savanna",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:golden_larchwood",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:stonepine_crags",
+   "required": false
+  }
+ ]
+}

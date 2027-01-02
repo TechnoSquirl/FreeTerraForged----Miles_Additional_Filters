@@ -1,0 +1,41 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "wythers:bamboo_jungle",
+   "required": false
+  },
+  {
+   "id": "wythers:jungle",
+   "required": false
+  },
+  {
+   "id": "wythers:savanna_plateau",
+   "required": false
+  },
+  {
+   "id": "wythers:sparse_jungle",
+   "required": false
+  },
+  {
+   "id": "wythers:windswept_savanna",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:orchid_jungle",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:jacaranda_savanna",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:thunderfern_jungle",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:jadeleaf_highlands",
+   "required": false
+  }
+ ]
+}

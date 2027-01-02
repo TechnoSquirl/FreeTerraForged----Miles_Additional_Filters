@@ -1,0 +1,21 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "wythers:dark_forest",
+   "required": false
+  },
+  {
+   "id": "wythers:swamp",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:willowmere",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:duskleaf_forest",
+   "required": false
+  }
+ ]
+}

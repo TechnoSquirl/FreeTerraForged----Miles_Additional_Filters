@@ -1,0 +1,255 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "natures_spirit"
+  },
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "still_life_naturalized"
+  },
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "vanillabackport"
+  },
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "stilllife_ftf_bridge"
+  }
+ ],
+ "temperature": 0.6,
+ "downfall": 0.6,
+ "has_precipitation": true,
+ "effects": {
+  "sky_color": 10273506,
+  "fog_color": 15785140,
+  "water_color": 4168878,
+  "water_fog_color": 1063493,
+  "grass_color": 12035397,
+  "foliage_color": 13605427,
+  "mood_sound": {
+   "block_search_extent": 8,
+   "offset": 2.0,
+   "sound": "minecraft:ambient.cave",
+   "tick_delay": 6000
+  },
+  "music": {
+   "max_delay": 24000,
+   "min_delay": 12000,
+   "replace_current_music": false,
+   "sound": "minecraft:music.overworld.meadow"
+  }
+ },
+ "carvers": {
+  "air": [
+   "minecraft:cave",
+   "minecraft:cave_extra_underground",
+   "minecraft:canyon"
+  ]
+ },
+ "features": [
+  [],
+  [
+   "minecraft:lake_lava_underground",
+   "minecraft:lake_lava_surface"
+  ],
+  [
+   "minecraft:amethyst_geode",
+   "still_life:pf_other/ground/boulders_rare"
+  ],
+  [
+   "minecraft:monster_room",
+   "minecraft:monster_room_deep"
+  ],
+  [],
+  [],
+  [
+   "minecraft:ore_dirt",
+   "minecraft:ore_gravel",
+   "minecraft:ore_granite_upper",
+   "minecraft:ore_granite_lower",
+   "minecraft:ore_diorite_upper",
+   "minecraft:ore_diorite_lower",
+   "minecraft:ore_andesite_upper",
+   "minecraft:ore_andesite_lower",
+   "minecraft:ore_tuff",
+   "minecraft:ore_coal_upper",
+   "minecraft:ore_coal_lower",
+   "minecraft:ore_iron_upper",
+   "minecraft:ore_iron_middle",
+   "minecraft:ore_iron_small",
+   "minecraft:ore_gold",
+   "minecraft:ore_gold_lower",
+   "minecraft:ore_redstone",
+   "minecraft:ore_redstone_lower",
+   "minecraft:ore_diamond",
+   "minecraft:ore_diamond_medium",
+   "minecraft:ore_diamond_large",
+   "minecraft:ore_diamond_buried",
+   "minecraft:ore_lapis",
+   "minecraft:ore_lapis_buried",
+   "minecraft:ore_copper",
+   "minecraft:underwater_magma"
+  ],
+  [],
+  [],
+  [
+   "minecraft:glow_lichen",
+   "still_life_wythers:moods/goldleaf_vale/gold_aspen_large",
+   "still_life_wythers:moods/goldleaf_vale/gold_aspen",
+   "still_life_wythers:moods/goldleaf_vale/orange_maple",
+   "still_life_wythers:moods/goldleaf_vale/red_maple",
+   "still_life_wythers:moods/goldleaf_vale/yellow_maple",
+   "still_life_wythers:moods/goldleaf_vale/yellow_poplar",
+   "still_life_wythers:moods/goldleaf_vale/orange_poplar",
+   "still_life_wythers:moods/goldleaf_vale/fallen",
+   "still_life_wythers:moods/goldleaf_vale/boulder",
+   "still_life_wythers:moods/goldleaf_vale/gold_bush",
+   "still_life_wythers:moods/goldleaf_vale/orange_bush",
+   "still_life_wythers:moods/goldleaf_vale/yellow_bush",
+   "still_life_wythers:moods/goldleaf_vale/podzol_floor",
+   "still_life_wythers:moods/goldleaf_vale/coarse_dirt_floor",
+   "still_life_wythers:moods/goldleaf_vale/rooted_dirt_floor",
+   "still_life_wythers:moods/goldleaf_vale/red_shrubs",
+   "still_life_wythers:moods/goldleaf_vale/berries",
+   "still_life_wythers:moods/goldleaf_vale/litter",
+   "still_life_wythers:moods/goldleaf_vale/marigolds",
+   "still_life_wythers:moods/goldleaf_vale/wildflowers",
+   "still_life_wythers:moods/goldleaf_vale/yellow_flowers",
+   "still_life_wythers:moods/goldleaf_vale/lilies",
+   "still_life_wythers:moods/goldleaf_vale/mushrooms",
+   "still_life_wythers:moods/goldleaf_vale/shiitake",
+   "still_life_wythers:moods/goldleaf_vale/pumpkins",
+   "still_life_wythers:moods/goldleaf_vale/fern",
+   "still_life_wythers:moods/goldleaf_vale/oat",
+   "still_life_wythers:moods/goldleaf_vale/grass",
+   "still_life_wythers:moods/goldleaf_vale/bushes"
+  ],
+  [
+   "minecraft:freeze_top_layer"
+  ]
+ ],
+ "spawners": {
+  "ambient": [
+   {
+    "type": "minecraft:bat",
+    "maxCount": 8,
+    "minCount": 8,
+    "weight": 10
+   }
+  ],
+  "axolotls": [],
+  "creature": [
+   {
+    "type": "minecraft:sheep",
+    "maxCount": 4,
+    "minCount": 4,
+    "weight": 0
+   },
+   {
+    "type": "minecraft:pig",
+    "maxCount": 4,
+    "minCount": 4,
+    "weight": 10
+   },
+   {
+    "type": "minecraft:chicken",
+    "maxCount": 4,
+    "minCount": 4,
+    "weight": 3
+   },
+   {
+    "type": "minecraft:cow",
+    "maxCount": 4,
+    "minCount": 4,
+    "weight": 0
+   },
+   {
+    "type": "minecraft:wolf",
+    "maxCount": 5,
+    "minCount": 3,
+    "weight": 1
+   },
+   {
+    "type": "minecraft:fox",
+    "maxCount": 2,
+    "minCount": 1,
+    "weight": 3
+   },
+   {
+    "type": "minecraft:horse",
+    "maxCount": 6,
+    "minCount": 2,
+    "weight": 0
+   },
+   {
+    "type": "minecraft:donkey",
+    "maxCount": 1,
+    "minCount": 1,
+    "weight": 0
+   }
+  ],
+  "misc": [],
+  "monster": [
+   {
+    "type": "minecraft:spider",
+    "maxCount": 4,
+    "minCount": 4,
+    "weight": 100
+   },
+   {
+    "type": "minecraft:zombie",
+    "maxCount": 4,
+    "minCount": 4,
+    "weight": 95
+   },
+   {
+    "type": "minecraft:zombie_villager",
+    "maxCount": 1,
+    "minCount": 1,
+    "weight": 5
+   },
+   {
+    "type": "minecraft:skeleton",
+    "maxCount": 4,
+    "minCount": 4,
+    "weight": 100
+   },
+   {
+    "type": "minecraft:creeper",
+    "maxCount": 4,
+    "minCount": 4,
+    "weight": 100
+   },
+   {
+    "type": "minecraft:slime",
+    "maxCount": 4,
+    "minCount": 4,
+    "weight": 100
+   },
+   {
+    "type": "minecraft:enderman",
+    "maxCount": 4,
+    "minCount": 1,
+    "weight": 10
+   },
+   {
+    "type": "minecraft:witch",
+    "maxCount": 1,
+    "minCount": 1,
+    "weight": 5
+   }
+  ],
+  "underground_water_creature": [
+   {
+    "type": "minecraft:glow_squid",
+    "maxCount": 6,
+    "minCount": 4,
+    "weight": 10
+   }
+  ],
+  "water_ambient": [],
+  "water_creature": []
+ },
+ "spawn_costs": {}
+}

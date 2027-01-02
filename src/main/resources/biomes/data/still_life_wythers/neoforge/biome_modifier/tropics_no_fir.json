@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "natures_spirit"
+    }
+  ],
+  "type": "neoforge:remove_features",
+  "biomes": "#still_life_wythers:tropics_no_fir",
+  "features": [
+    "stilllife_ftf_bridge:krummholz_ns",
+    "stilllife_ftf_bridge:alpine_flowers_ns"
+  ],
+  "steps": [
+    "vegetal_decoration"
+  ]
+}

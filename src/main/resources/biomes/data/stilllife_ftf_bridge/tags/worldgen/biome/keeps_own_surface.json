@@ -1,0 +1,9 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "wythers:snowy_plains",
+   "required": false
+  }
+ ]
+}

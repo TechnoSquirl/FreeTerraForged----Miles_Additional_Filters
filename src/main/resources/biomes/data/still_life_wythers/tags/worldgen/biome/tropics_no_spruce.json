@@ -1,0 +1,34 @@
+{
+  "values": [
+    "still_life:mangrove_marsh",
+    "still_life:floodplain",
+    "still_life:flooded_tropical_deciduous_rainforest",
+    "still_life:tropical_wetlands",
+    "still_life:monsoon_forest",
+    "still_life:old_growth_tropical_deciduous_rainforest",
+    "still_life:old_growth_tropical_rainforest",
+    "still_life:tropical_broadleaf_forest",
+    "still_life:tropical_deciduous_rainforest",
+    "still_life:tropical_dry_forest",
+    "still_life:tropical_rainforest",
+    "still_life:tropical_rainforest_river",
+    "still_life:warm_temperate_beach",
+    "still_life:tropical_beach",
+    {
+      "id": "wythers:bamboo_jungle",
+      "required": false
+    },
+    {
+      "id": "wythers:jungle",
+      "required": false
+    },
+    {
+      "id": "wythers:sparse_jungle",
+      "required": false
+    },
+    {
+      "id": "wythers:mangrove_swamp",
+      "required": false
+    }
+  ]
+}

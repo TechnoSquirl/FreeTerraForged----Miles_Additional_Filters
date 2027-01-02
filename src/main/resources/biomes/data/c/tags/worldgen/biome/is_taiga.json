@@ -1,0 +1,49 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "wythers:grove",
+   "required": false
+  },
+  {
+   "id": "wythers:old_growth_pine_taiga",
+   "required": false
+  },
+  {
+   "id": "wythers:old_growth_spruce_taiga",
+   "required": false
+  },
+  {
+   "id": "wythers:snowy_taiga",
+   "required": false
+  },
+  {
+   "id": "wythers:taiga",
+   "required": false
+  },
+  {
+   "id": "wythers:windswept_hills",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:mistpine_highlands",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:silverfrost_wood",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:grizzled_pinewood",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:snowpetal_glades",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:glasswood",
+   "required": false
+  }
+ ]
+}

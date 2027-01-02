@@ -1,0 +1,42 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "natures_spirit"
+  },
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "still_life_naturalized"
+  },
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "vanillabackport"
+  },
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "stilllife_ftf_bridge"
+  }
+ ],
+ "feature": "natures_spirit:cattails",
+ "placement": [
+  {
+   "type": "minecraft:count",
+   "count": 2
+  },
+  {
+   "type": "minecraft:in_square"
+  },
+  {
+   "type": "minecraft:heightmap",
+   "heightmap": "WORLD_SURFACE_WG"
+  },
+  {
+   "type": "stilllife_ftf_bridge:terrain",
+   "wind_thinning": 0.3,
+   "ridge_thinning": 0.25
+  },
+  {
+   "type": "minecraft:biome"
+  }
+ ]
+}

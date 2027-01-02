@@ -1,0 +1,60 @@
+{
+  "feature": "still_life_wythers:karst/floodplain_no_pink_trumpet",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 2
+    },
+    {
+      "type": "minecraft:count",
+      "count": 1
+    },
+    {
+      "type": "minecraft:noise_based_count",
+      "noise_to_count_ratio": 40,
+      "noise_factor": 125,
+      "noise_offset": 0.1
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:surface_water_depth_filter",
+      "max_water_depth": 1
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR"
+    },
+    {
+      "type": "stilllife_ftf_bridge:terrain",
+      "max_slope": 0.65,
+      "avoid_chutes": true,
+      "ridge_thinning": 0.4,
+      "wind_thinning": 0.25,
+      "treeline": [
+        -145.0,
+        -80.0
+      ],
+      "avoid_talus": [
+        "fresh",
+        "rock"
+      ],
+      "faces": [
+        "open",
+        "ledge"
+      ],
+      "treeline_shelter": 25.0,
+      "treeline_sun": 30.0,
+      "treeline_wind": 15.0,
+      "treeline_ragged": 12.0,
+      "treeline_ragged_size": 28.0,
+      "clearings": 0.1,
+      "regional_mix": 0.4,
+      "mix_salt": 859
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

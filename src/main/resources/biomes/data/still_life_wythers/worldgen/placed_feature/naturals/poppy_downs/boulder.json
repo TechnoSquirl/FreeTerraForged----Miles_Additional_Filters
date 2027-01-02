@@ -1,0 +1,60 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "natures_spirit"
+  },
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "still_life_naturalized"
+  },
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "vanillabackport"
+  },
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "stilllife_ftf_bridge"
+  }
+ ],
+ "feature": {
+  "type": "minecraft:forest_rock",
+  "config": {
+   "state": {
+    "Name": "minecraft:mossy_cobblestone"
+   }
+  }
+ },
+ "placement": [
+  {
+   "type": "minecraft:rarity_filter",
+   "chance": 17
+  },
+  {
+   "type": "minecraft:in_square"
+  },
+  {
+   "type": "minecraft:surface_water_depth_filter",
+   "max_water_depth": 0
+  },
+  {
+   "type": "minecraft:heightmap",
+   "heightmap": "OCEAN_FLOOR"
+  },
+  {
+   "type": "minecraft:biome"
+  },
+  {
+   "type": "minecraft:block_predicate_filter",
+   "predicate": {
+    "type": "minecraft:would_survive",
+    "state": {
+     "Name": "minecraft:oak_sapling",
+     "Properties": {
+      "stage": "0"
+     }
+    }
+   }
+  }
+ ]
+}

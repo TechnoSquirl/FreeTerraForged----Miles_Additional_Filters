@@ -1,0 +1,17 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "wythers:windswept_gravelly_hills",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:lavender_hills",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:tallgrass_steppe",
+   "required": false
+  }
+ ]
+}

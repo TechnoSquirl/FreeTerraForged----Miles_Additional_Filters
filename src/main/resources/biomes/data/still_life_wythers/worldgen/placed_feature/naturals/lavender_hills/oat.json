@@ -1,0 +1,82 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "natures_spirit"
+  },
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "still_life_naturalized"
+  },
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "vanillabackport"
+  },
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "stilllife_ftf_bridge"
+  }
+ ],
+ "feature": {
+  "type": "minecraft:random_patch",
+  "config": {
+   "tries": 70,
+   "xz_spread": 7,
+   "y_spread": 3,
+   "feature": {
+    "feature": {
+     "type": "minecraft:simple_block",
+     "config": {
+      "to_place": {
+       "type": "minecraft:simple_state_provider",
+       "state": {
+        "Name": "natures_spirit:oat_grass"
+       }
+      }
+     }
+    },
+    "placement": [
+     {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+       "type": "minecraft:all_of",
+       "predicates": [
+        {
+         "type": "minecraft:matching_blocks",
+         "blocks": "minecraft:air"
+        },
+        {
+         "type": "minecraft:would_survive",
+         "state": {
+          "Name": "natures_spirit:oat_grass"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "placement": [
+  {
+   "type": "minecraft:count",
+   "count": 2
+  },
+  {
+   "type": "minecraft:in_square"
+  },
+  {
+   "type": "minecraft:heightmap",
+   "heightmap": "WORLD_SURFACE_WG"
+  },
+  {
+   "type": "stilllife_ftf_bridge:terrain",
+   "wind_thinning": 0.3,
+   "ridge_thinning": 0.25
+  },
+  {
+   "type": "minecraft:biome"
+  }
+ ]
+}

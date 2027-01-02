@@ -1,0 +1,21 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "wythers:old_growth_pine_taiga",
+   "required": false
+  },
+  {
+   "id": "wythers:old_growth_spruce_taiga",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:mistpine_highlands",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:grizzled_pinewood",
+   "required": false
+  }
+ ]
+}

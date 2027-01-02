@@ -1,0 +1,1858 @@
+{
+ "enabled": true,
+ "erosionLast": true,
+ "extras": {
+  "biomes": true,
+  "gullies": true,
+  "landFixes": true,
+  "rivers": true,
+  "rockBeds": true
+ },
+ "glaciers": {},
+ "order": [
+  "cold_dry@mountains/noise_phasor",
+  "temperate_wet@mountains/inflate",
+  "cold_dry@lowlands/streaks",
+  "cold_wet/denoise",
+  "cold_wet/scatter",
+  "cold_wet/noise_ridged",
+  "cold_wet@mountains/inflate",
+  "cold_wet@lowlands/wind",
+  "temperate_dry/voronoi",
+  "temperate_dry/smooth",
+  "temperate_dry/rocky_cliffs",
+  "temperate_dry@mountains/ledges",
+  "temperate_dry@lowlands/voronoi",
+  "temperate_dry@steep/canyon",
+  "temperate_wet/voronoi",
+  "temperate_wet/denoise",
+  "temperate_wet@lowlands/deflate",
+  "temperate_wet@flat/terrace_steep",
+  "hot_dry/crater",
+  "hot_dry/dunes",
+  "hot_dry@mountains/deflate",
+  "hot_dry@mountains/chipped",
+  "hot_dry@flat/noise_ridged",
+  "hot_wet/angle_blur",
+  "hot_wet/squeeze",
+  "hot_wet@mountains/denoise",
+  "hot_wet@mountains/inflate",
+  "hot_wet@steep/ledges",
+  "hot_wet@flat/noise_simplex",
+  "cold_dry@mountains/voronoi",
+  "cold_dry@mountains/distortion",
+  "cold_dry@mountains/kuwahara",
+  "cold_dry@mountains/ridged",
+  "cold_dry@mountains/strata",
+  "cold_dry@mountains/angle_break",
+  "cold_dry/angle_blur",
+  "cold_dry/squeeze",
+  "cold_wet@flat/soft_flows",
+  "temperate_wet/sediment_flows",
+  "temperate_wet@steep/ridged_flows",
+  "hot_wet/fill_soft",
+  "cold_dry@mountains/ridged_flows",
+  "cold_dry/fill_soft"
+ ],
+ "picks": {
+  "cold_dry": [
+   {
+    "filters": {
+     "angle_break": {
+      "a": 0.3773667,
+      "b": 0.36149287,
+      "shape": 0.6803297,
+      "size": 0.51514196,
+      "strength": 0.75925875,
+      "vary": true
+     },
+     "ridged_flows": {
+      "a": 0.4568627,
+      "b": 0.68712515,
+      "shape": 0.17923148,
+      "size": 0.25313684,
+      "strength": 0.82256573,
+      "vary": true
+     },
+     "rugged": {
+      "a": 0.7502067,
+      "b": 0.21261017,
+      "shape": 0.4238108,
+      "size": 0.78439045,
+      "strength": 0.34483907
+     }
+    },
+    "name": "Base",
+    "on": false
+   }
+  ],
+  "cold_dry@lowlands": [
+   {
+    "filters": {
+     "streaks": {
+      "a": 0.7972265,
+      "b": 0.69793,
+      "level": 1,
+      "shape": 0.41476136,
+      "size": 0.3372023,
+      "strength": 0.25080588,
+      "where": "lowlands"
+     }
+    },
+    "name": "Base"
+   },
+   {
+    "filters": {
+     "streaks": {
+      "a": 0.7972265,
+      "b": 0.69793,
+      "level": 1,
+      "shape": 0.41476136,
+      "size": 0.3372023,
+      "strength": 0.25080588,
+      "where": "lowlands"
+     }
+    },
+    "land": "made_realms_cold_dry_low",
+    "name": "Realms"
+   },
+   {
+    "filters": {
+     "streaks": {
+      "a": 0.7972265,
+      "b": 0.69793,
+      "level": 1,
+      "shape": 0.41476136,
+      "size": 0.3372023,
+      "strength": 0.25080588,
+      "where": "lowlands"
+     }
+    },
+    "land": "made_fantasy_cold_dry_low",
+    "name": "Fantasy"
+   }
+  ],
+  "cold_dry@mountains": [
+   {
+    "filters": {
+     "angle_break": {
+      "level": 1,
+      "strength": 0.5,
+      "where": "mountains"
+     },
+     "distortion": {
+      "level": 1,
+      "params": {
+       "length": 30.0,
+       "octaves": 5.0,
+       "scale": 13.0
+      },
+      "steps": [
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.46576625
+      ],
+      "strength": 0.5689685,
+      "where": "mountains"
+     },
+     "kuwahara": {
+      "level": 1,
+      "params": {
+       "hardness": 1.0,
+       "kernel": 5.0,
+       "passes": 2.0,
+       "sharpness": 15.0
+      },
+      "steps": [
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.49215218
+      ],
+      "strength": 0.3201867,
+      "where": "mountains"
+     },
+     "noise_phasor": {
+      "a": 0.6993605,
+      "b": 0.22609071,
+      "level": 2,
+      "shape": 0.17590305,
+      "size": 0.5110849,
+      "strength": 0.5892787,
+      "where": "mountains"
+     },
+     "ridged": {
+      "level": 1,
+      "steps": [
+       0.43655324,
+       0.13782662,
+       0.6711996,
+       0.053014655,
+       0.017205155
+      ],
+      "strength": 0.5,
+      "where": "mountains"
+     },
+     "ridged_flows": {
+      "level": 1,
+      "params": {
+       "depth": 2.161,
+       "erosion": 1.656,
+       "evaporation": 0.0,
+       "flow_cutoff": 0.664,
+       "iterations": 1.0,
+       "rain": 0.495,
+       "sediment": 0.19,
+       "smoothness": 0.189,
+       "viscosity": 1.0
+      },
+      "strength": 2.208,
+      "where": "mountains"
+     },
+     "strata": {
+      "bleed": 1.0,
+      "combine": 1,
+      "cover": 0.57319474,
+      "fade": 1.0,
+      "level": 1,
+      "params": {
+       "direction": 242.31038,
+       "gain": 0.6444986,
+       "iterations": 6.0,
+       "lacunarity": 2.773282,
+       "octaves": 1.9011631,
+       "rotation": 20.71597,
+       "spacing": 64.0,
+       "tilt": 70.07654,
+       "width_max": 100.0,
+       "width_min": 22.923508,
+       "wobble": 22.640802,
+       "wobble_size": 512.0
+      },
+      "place": 1,
+      "placeSize": 0.8314001,
+      "steps": [
+       0.05112994,
+       0.0,
+       0.298027,
+       0.18211733,
+       0.11332539
+      ],
+      "strength": 2.3387115,
+      "where": "mountains"
+     },
+     "voronoi": {
+      "level": 1,
+      "params": {
+       "cell": 57.795753,
+       "distance": 0.93859816,
+       "falloff": 1.0,
+       "height": 25.500706
+      },
+      "place": 2,
+      "steps": [
+       0.50251806,
+       0.18305968,
+       0.13405721,
+       0.076573536,
+       0.048302878
+      ],
+      "strength": 0.24951006,
+      "where": "mountains"
+     }
+    },
+    "name": "Base"
+   },
+   {
+    "filters": {
+     "angle_break": {
+      "level": 1,
+      "strength": 0.5,
+      "where": "mountains"
+     },
+     "distortion": {
+      "level": 1,
+      "params": {
+       "length": 30.0,
+       "octaves": 5.0,
+       "scale": 13.0
+      },
+      "steps": [
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.46576625
+      ],
+      "strength": 0.5689685,
+      "where": "mountains"
+     },
+     "kuwahara": {
+      "level": 1,
+      "params": {
+       "hardness": 1.0,
+       "kernel": 5.0,
+       "passes": 2.0,
+       "sharpness": 15.0
+      },
+      "steps": [
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.49215218
+      ],
+      "strength": 0.3201867,
+      "where": "mountains"
+     },
+     "noise_phasor": {
+      "a": 0.6993605,
+      "b": 0.22609071,
+      "level": 2,
+      "shape": 0.17590305,
+      "size": 0.5110849,
+      "strength": 0.5892787,
+      "where": "mountains"
+     },
+     "ridged": {
+      "level": 1,
+      "steps": [
+       0.43655324,
+       0.13782662,
+       0.6711996,
+       0.053014655,
+       0.017205155
+      ],
+      "strength": 0.5,
+      "where": "mountains"
+     },
+     "ridged_flows": {
+      "level": 1,
+      "params": {
+       "depth": 2.161,
+       "erosion": 1.656,
+       "evaporation": 0.0,
+       "flow_cutoff": 0.664,
+       "iterations": 1.0,
+       "rain": 0.495,
+       "sediment": 0.19,
+       "smoothness": 0.189,
+       "viscosity": 1.0
+      },
+      "strength": 2.208,
+      "where": "mountains"
+     },
+     "strata": {
+      "bleed": 1.0,
+      "combine": 1,
+      "cover": 0.57319474,
+      "fade": 1.0,
+      "level": 1,
+      "params": {
+       "direction": 242.31038,
+       "gain": 0.6444986,
+       "iterations": 6.0,
+       "lacunarity": 2.773282,
+       "octaves": 1.9011631,
+       "rotation": 20.71597,
+       "spacing": 64.0,
+       "tilt": 70.07654,
+       "width_max": 100.0,
+       "width_min": 22.923508,
+       "wobble": 22.640802,
+       "wobble_size": 512.0
+      },
+      "place": 1,
+      "placeSize": 0.8314001,
+      "steps": [
+       0.05112994,
+       0.0,
+       0.298027,
+       0.18211733,
+       0.11332539
+      ],
+      "strength": 2.3387115,
+      "where": "mountains"
+     },
+     "voronoi": {
+      "level": 1,
+      "params": {
+       "cell": 57.795753,
+       "distance": 0.93859816,
+       "falloff": 1.0,
+       "height": 25.500706
+      },
+      "place": 2,
+      "steps": [
+       0.50251806,
+       0.18305968,
+       0.13405721,
+       0.076573536,
+       0.048302878
+      ],
+      "strength": 0.24951006,
+      "where": "mountains"
+     }
+    },
+    "land": "made_realms_cold_dry",
+    "name": "Realms"
+   },
+   {
+    "filters": {
+     "angle_break": {
+      "level": 1,
+      "strength": 0.5,
+      "where": "mountains"
+     },
+     "distortion": {
+      "level": 1,
+      "params": {
+       "length": 30.0,
+       "octaves": 5.0,
+       "scale": 13.0
+      },
+      "steps": [
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.46576625
+      ],
+      "strength": 0.5689685,
+      "where": "mountains"
+     },
+     "kuwahara": {
+      "level": 1,
+      "params": {
+       "hardness": 1.0,
+       "kernel": 5.0,
+       "passes": 2.0,
+       "sharpness": 15.0
+      },
+      "steps": [
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.49215218
+      ],
+      "strength": 0.3201867,
+      "where": "mountains"
+     },
+     "noise_phasor": {
+      "a": 0.6993605,
+      "b": 0.22609071,
+      "level": 2,
+      "shape": 0.17590305,
+      "size": 0.5110849,
+      "strength": 0.5892787,
+      "where": "mountains"
+     },
+     "ridged": {
+      "level": 1,
+      "steps": [
+       0.43655324,
+       0.13782662,
+       0.6711996,
+       0.053014655,
+       0.017205155
+      ],
+      "strength": 0.5,
+      "where": "mountains"
+     },
+     "ridged_flows": {
+      "level": 1,
+      "params": {
+       "depth": 2.161,
+       "erosion": 1.656,
+       "evaporation": 0.0,
+       "flow_cutoff": 0.664,
+       "iterations": 1.0,
+       "rain": 0.495,
+       "sediment": 0.19,
+       "smoothness": 0.189,
+       "viscosity": 1.0
+      },
+      "strength": 2.208,
+      "where": "mountains"
+     },
+     "strata": {
+      "bleed": 1.0,
+      "combine": 1,
+      "cover": 0.57319474,
+      "fade": 1.0,
+      "level": 1,
+      "params": {
+       "direction": 242.31038,
+       "gain": 0.6444986,
+       "iterations": 6.0,
+       "lacunarity": 2.773282,
+       "octaves": 1.9011631,
+       "rotation": 20.71597,
+       "spacing": 64.0,
+       "tilt": 70.07654,
+       "width_max": 100.0,
+       "width_min": 22.923508,
+       "wobble": 22.640802,
+       "wobble_size": 512.0
+      },
+      "place": 1,
+      "placeSize": 0.8314001,
+      "steps": [
+       0.05112994,
+       0.0,
+       0.298027,
+       0.18211733,
+       0.11332539
+      ],
+      "strength": 2.3387115,
+      "where": "mountains"
+     },
+     "voronoi": {
+      "level": 1,
+      "params": {
+       "cell": 57.795753,
+       "distance": 0.93859816,
+       "falloff": 1.0,
+       "height": 25.500706
+      },
+      "place": 2,
+      "steps": [
+       0.50251806,
+       0.18305968,
+       0.13405721,
+       0.076573536,
+       0.048302878
+      ],
+      "strength": 0.24951006,
+      "where": "mountains"
+     }
+    },
+    "land": "made_fantasy_cold_dry",
+    "name": "Fantasy"
+   },
+   {
+    "land": "altai",
+    "name": "Mongolian Altai"
+   },
+   {
+    "land": "khangai",
+    "name": "Khangai, Mongolia"
+   },
+   {
+    "land": "steppe",
+    "name": "Mongolian steppe"
+   },
+   {
+    "land": "pamir",
+    "name": "Pamir"
+   },
+   {
+    "land": "ladakh",
+    "name": "Ladakh"
+   },
+   {
+    "land": "brooks",
+    "name": "Brooks Range, Alaska"
+   }
+  ],
+  "cold_wet": [
+   {
+    "filters": {
+     "denoise": {
+      "a": 0.77837884,
+      "b": 0.5983994,
+      "shape": 0.6694937,
+      "size": 0.4329199,
+      "strength": 0.41732007
+     },
+     "noise_ridged": {
+      "a": 0.26065704,
+      "b": 0.36202615,
+      "level": 1,
+      "shape": 0.45644322,
+      "size": 0.27084357,
+      "strength": 0.33055764,
+      "vary": true
+     },
+     "scatter": {
+      "a": 0.7121492,
+      "b": 0.4845066,
+      "level": 2,
+      "shape": 0.6076553,
+      "size": 0.80512977,
+      "strength": 0.805554
+     }
+    },
+    "name": "Base",
+    "on": false
+   }
+  ],
+  "cold_wet@flat": [
+   {
+    "filters": {
+     "soft_flows": {
+      "a": 0.34869727,
+      "b": 0.75037277,
+      "level": 1,
+      "shape": 0.8445641,
+      "size": 0.60358083,
+      "strength": 0.82497287,
+      "where": "flat"
+     }
+    },
+    "name": "Base",
+    "on": false
+   }
+  ],
+  "cold_wet@lowlands": [
+   {
+    "filters": {
+     "wind": {
+      "a": 0.5525672,
+      "b": 0.47708613,
+      "shape": 0.24172102,
+      "size": 0.7367188,
+      "strength": 0.30716667,
+      "vary": true,
+      "where": "lowlands"
+     }
+    },
+    "name": "Base"
+   },
+   {
+    "filters": {
+     "wind": {
+      "a": 0.5525672,
+      "b": 0.47708613,
+      "shape": 0.24172102,
+      "size": 0.7367188,
+      "strength": 0.30716667,
+      "vary": true,
+      "where": "lowlands"
+     }
+    },
+    "land": "made_realms_cold_wet_low",
+    "name": "Realms"
+   },
+   {
+    "filters": {
+     "wind": {
+      "a": 0.5525672,
+      "b": 0.47708613,
+      "shape": 0.24172102,
+      "size": 0.7367188,
+      "strength": 0.30716667,
+      "vary": true,
+      "where": "lowlands"
+     }
+    },
+    "land": "made_fantasy_cold_wet_low",
+    "name": "Fantasy"
+   }
+  ],
+  "cold_wet@mountains": [
+   {
+    "filters": {
+     "inflate": {
+      "a": 0.61290115,
+      "b": 0.51943445,
+      "level": 2,
+      "shape": 0.6651013,
+      "size": 0.8147259,
+      "strength": 0.37535653,
+      "where": "mountains"
+     }
+    },
+    "name": "Base"
+   },
+   {
+    "filters": {
+     "inflate": {
+      "a": 0.61290115,
+      "b": 0.51943445,
+      "level": 2,
+      "shape": 0.6651013,
+      "size": 0.8147259,
+      "strength": 0.37535653,
+      "where": "mountains"
+     }
+    },
+    "land": "made_realms_cold_wet",
+    "name": "Realms"
+   },
+   {
+    "filters": {
+     "inflate": {
+      "a": 0.61290115,
+      "b": 0.51943445,
+      "level": 2,
+      "shape": 0.6651013,
+      "size": 0.8147259,
+      "strength": 0.37535653,
+      "where": "mountains"
+     }
+    },
+    "land": "made_fantasy_cold_wet",
+    "name": "Fantasy"
+   },
+   {
+    "land": "swiss_alps",
+    "name": "Swiss Alps"
+   },
+   {
+    "land": "southern_alps",
+    "name": "Southern Alps, NZ"
+   },
+   {
+    "land": "alaska_range",
+    "name": "Alaska Range"
+   },
+   {
+    "land": "fjords",
+    "name": "Norway fjords"
+   },
+   {
+    "land": "paine",
+    "name": "Torres del Paine"
+   },
+   {
+    "land": "iceland",
+    "name": "Iceland highlands"
+   }
+  ],
+  "hot_dry": [
+   {
+    "filters": {
+     "crater": {
+      "a": 0.39915356,
+      "b": 0.74767655,
+      "level": 2,
+      "shape": 0.7462112,
+      "size": 0.46988732,
+      "strength": 0.5812485,
+      "vary": true
+     },
+     "dunes": {
+      "a": 0.5363659,
+      "b": 0.2311877,
+      "level": 1,
+      "shape": 0.7391722,
+      "size": 0.57680047,
+      "strength": 0.67866457
+     }
+    },
+    "name": "Base",
+    "on": false
+   }
+  ],
+  "hot_dry@flat": [
+   {
+    "filters": {
+     "noise_ridged": {
+      "a": 0.20090233,
+      "b": 0.40731552,
+      "level": 1,
+      "shape": 0.2617407,
+      "size": 0.54123545,
+      "strength": 0.39643377,
+      "where": "flat"
+     }
+    },
+    "name": "Base",
+    "on": false
+   }
+  ],
+  "hot_dry@lowlands": [
+   {
+    "name": "Base"
+   },
+   {
+    "land": "made_realms_hot_dry_low",
+    "name": "Realms"
+   },
+   {
+    "land": "made_fantasy_hot_dry_low",
+    "name": "Fantasy"
+   }
+  ],
+  "hot_dry@mountains": [
+   {
+    "filters": {
+     "chipped": {
+      "a": 0.5847749,
+      "b": 0.64760906,
+      "level": 1,
+      "shape": 0.23570327,
+      "size": 0.21793842,
+      "strength": 0.80133826,
+      "vary": true,
+      "where": "mountains"
+     },
+     "deflate": {
+      "a": 0.51150495,
+      "b": 0.69532555,
+      "shape": 0.49136966,
+      "size": 0.41286328,
+      "strength": 0.3777079,
+      "where": "mountains"
+     }
+    },
+    "name": "Base"
+   },
+   {
+    "filters": {
+     "chipped": {
+      "a": 0.5847749,
+      "b": 0.64760906,
+      "level": 1,
+      "shape": 0.23570327,
+      "size": 0.21793842,
+      "strength": 0.80133826,
+      "vary": true,
+      "where": "mountains"
+     },
+     "deflate": {
+      "a": 0.51150495,
+      "b": 0.69532555,
+      "shape": 0.49136966,
+      "size": 0.41286328,
+      "strength": 0.3777079,
+      "where": "mountains"
+     }
+    },
+    "land": "made_realms_hot_dry",
+    "name": "Realms"
+   },
+   {
+    "filters": {
+     "chipped": {
+      "a": 0.5847749,
+      "b": 0.64760906,
+      "level": 1,
+      "shape": 0.23570327,
+      "size": 0.21793842,
+      "strength": 0.80133826,
+      "vary": true,
+      "where": "mountains"
+     },
+     "deflate": {
+      "a": 0.51150495,
+      "b": 0.69532555,
+      "shape": 0.49136966,
+      "size": 0.41286328,
+      "strength": 0.3777079,
+      "where": "mountains"
+     }
+    },
+    "land": "made_fantasy_hot_dry",
+    "name": "Fantasy"
+   },
+   {
+    "land": "macdonnell",
+    "name": "Australian outback"
+   },
+   {
+    "land": "kata_tjuta",
+    "name": "Kata Tjuta, Australia"
+   },
+   {
+    "land": "bungle",
+    "name": "Bungle Bungles"
+   },
+   {
+    "land": "hoggar",
+    "name": "Hoggar, Sahara"
+   },
+   {
+    "land": "wadi_rum",
+    "name": "Wadi Rum"
+   },
+   {
+    "land": "fish_river",
+    "name": "Fish River Canyon"
+   }
+  ],
+  "hot_wet": [
+   {
+    "filters": {
+     "angle_blur": {
+      "a": 0.2293309,
+      "b": 0.4185949,
+      "level": 2,
+      "shape": 0.42286235,
+      "size": 0.49588016,
+      "strength": 0.27296972
+     },
+     "fill_soft": {
+      "a": 0.5443199,
+      "b": 0.45515406,
+      "shape": 0.2885771,
+      "size": 0.79632676,
+      "strength": 0.36037615
+     },
+     "squeeze": {
+      "a": 0.2260984,
+      "b": 0.51351595,
+      "level": 2,
+      "shape": 0.8091835,
+      "size": 0.49343905,
+      "strength": 0.6006769
+     }
+    },
+    "name": "Base",
+    "on": false
+   }
+  ],
+  "hot_wet@flat": [
+   {
+    "filters": {
+     "noise_simplex": {
+      "a": 0.2585018,
+      "b": 0.6085296,
+      "level": 2,
+      "shape": 0.3624999,
+      "size": 0.8262836,
+      "strength": 0.5183046,
+      "where": "flat"
+     }
+    },
+    "name": "Base",
+    "on": false
+   }
+  ],
+  "hot_wet@lowlands": [
+   {
+    "name": "Base"
+   },
+   {
+    "land": "made_realms_hot_wet_low",
+    "name": "Realms"
+   },
+   {
+    "land": "made_fantasy_hot_wet_low",
+    "name": "Fantasy"
+   }
+  ],
+  "hot_wet@mountains": [
+   {
+    "filters": {
+     "denoise": {
+      "a": 0.71441174,
+      "b": 0.35791978,
+      "level": 2,
+      "shape": 0.19002521,
+      "size": 0.79712975,
+      "strength": 0.7166636,
+      "where": "mountains"
+     },
+     "inflate": {
+      "a": 0.43684524,
+      "b": 0.40528953,
+      "level": 2,
+      "shape": 0.5037561,
+      "size": 0.43574935,
+      "strength": 0.29936406,
+      "vary": true,
+      "where": "mountains"
+     }
+    },
+    "name": "Base"
+   },
+   {
+    "filters": {
+     "denoise": {
+      "a": 0.71441174,
+      "b": 0.35791978,
+      "level": 2,
+      "shape": 0.19002521,
+      "size": 0.79712975,
+      "strength": 0.7166636,
+      "where": "mountains"
+     },
+     "inflate": {
+      "a": 0.43684524,
+      "b": 0.40528953,
+      "level": 2,
+      "shape": 0.5037561,
+      "size": 0.43574935,
+      "strength": 0.29936406,
+      "vary": true,
+      "where": "mountains"
+     }
+    },
+    "land": "made_realms_hot_wet",
+    "name": "Realms"
+   },
+   {
+    "filters": {
+     "denoise": {
+      "a": 0.71441174,
+      "b": 0.35791978,
+      "level": 2,
+      "shape": 0.19002521,
+      "size": 0.79712975,
+      "strength": 0.7166636,
+      "where": "mountains"
+     },
+     "inflate": {
+      "a": 0.43684524,
+      "b": 0.40528953,
+      "level": 2,
+      "shape": 0.5037561,
+      "size": 0.43574935,
+      "strength": 0.29936406,
+      "vary": true,
+      "where": "mountains"
+     }
+    },
+    "land": "made_fantasy_hot_wet",
+    "name": "Fantasy"
+   },
+   {
+    "land": "papua_volcanoes",
+    "name": "Papua volcanoes"
+   },
+   {
+    "land": "gran_sabana",
+    "name": "Gran Sabana tabletops"
+   },
+   {
+    "land": "kauai",
+    "name": "Kauai"
+   },
+   {
+    "land": "roraima",
+    "name": "Roraima tabletops"
+   },
+   {
+    "land": "new_guinea",
+    "name": "New Guinea highlands"
+   },
+   {
+    "land": "ghats",
+    "name": "Western Ghats, India"
+   }
+  ],
+  "hot_wet@steep": [
+   {
+    "filters": {
+     "ledges": {
+      "a": 0.70679766,
+      "b": 0.7270245,
+      "shape": 0.429577,
+      "size": 0.34222573,
+      "strength": 0.7246589,
+      "where": "steep"
+     }
+    },
+    "name": "Base",
+    "on": false
+   }
+  ],
+  "temperate_dry": [
+   {
+    "filters": {
+     "rocky_cliffs": {
+      "a": 0.5792616,
+      "b": 0.2988287,
+      "level": 2,
+      "shape": 0.6460436,
+      "size": 0.7911509,
+      "strength": 0.6215427
+     },
+     "smooth": {
+      "a": 0.35518014,
+      "b": 0.59449255,
+      "level": 1,
+      "shape": 0.39279854,
+      "size": 0.20341177,
+      "strength": 0.5127287
+     },
+     "voronoi": {
+      "a": 0.6898276,
+      "b": 0.38355142,
+      "level": 2,
+      "shape": 0.16219868,
+      "size": 0.73055184,
+      "strength": 0.71204865
+     }
+    },
+    "name": "Base",
+    "on": false
+   }
+  ],
+  "temperate_dry@lowlands": [
+   {
+    "filters": {
+     "voronoi": {
+      "a": 0.2297137,
+      "b": 0.79040825,
+      "level": 1,
+      "shape": 0.5152302,
+      "size": 0.34934253,
+      "strength": 0.27718028,
+      "where": "lowlands"
+     }
+    },
+    "name": "Base"
+   },
+   {
+    "filters": {
+     "voronoi": {
+      "a": 0.2297137,
+      "b": 0.79040825,
+      "level": 1,
+      "shape": 0.5152302,
+      "size": 0.34934253,
+      "strength": 0.27718028,
+      "where": "lowlands"
+     }
+    },
+    "land": "made_realms_temperate_dry_low",
+    "name": "Realms"
+   },
+   {
+    "filters": {
+     "voronoi": {
+      "a": 0.2297137,
+      "b": 0.79040825,
+      "level": 1,
+      "shape": 0.5152302,
+      "size": 0.34934253,
+      "strength": 0.27718028,
+      "where": "lowlands"
+     }
+    },
+    "land": "made_fantasy_temperate_dry_low",
+    "name": "Fantasy"
+   },
+   {
+    "filters": {
+     "chipped": {
+      "a": 0.85,
+      "b": 0.26,
+      "level": 1,
+      "shape": 0.46,
+      "size": 1.0,
+      "strength": 0.41
+     },
+     "cliffs": {
+      "a": 0.56,
+      "b": 0.84,
+      "shape": 0.74,
+      "size": 0.08,
+      "strength": 1.26
+     },
+     "hydraulic": {
+      "a": 0.72,
+      "b": 1.0,
+      "level": 1,
+      "shape": 0.54,
+      "size": 0.66,
+      "strength": 1.12
+     }
+    },
+    "name": "Real: Spanish Meseta"
+   },
+   {
+    "land": "made_fantasy_hot_dry_low",
+    "name": "Fantasy (Hot Dry)"
+   }
+  ],
+  "temperate_dry@mountains": [
+   {
+    "filters": {
+     "ledges": {
+      "a": 0.35035703,
+      "b": 0.3521694,
+      "level": 2,
+      "shape": 0.550432,
+      "size": 0.36179125,
+      "strength": 0.5647813,
+      "where": "mountains"
+     }
+    },
+    "name": "Base"
+   },
+   {
+    "filters": {
+     "ledges": {
+      "a": 0.35035703,
+      "b": 0.3521694,
+      "level": 2,
+      "shape": 0.550432,
+      "size": 0.36179125,
+      "strength": 0.5647813,
+      "where": "mountains"
+     }
+    },
+    "land": "made_realms_temperate_dry",
+    "name": "Realms"
+   },
+   {
+    "filters": {
+     "ledges": {
+      "a": 0.35035703,
+      "b": 0.3521694,
+      "level": 2,
+      "shape": 0.550432,
+      "size": 0.36179125,
+      "strength": 0.5647813,
+      "where": "mountains"
+     }
+    },
+    "land": "made_fantasy_temperate_dry",
+    "name": "Fantasy"
+   },
+   {
+    "land": "grand_canyon",
+    "name": "Grand Canyon"
+   },
+   {
+    "land": "monument_valley",
+    "name": "Monument Valley"
+   },
+   {
+    "land": "zion",
+    "name": "Zion"
+   },
+   {
+    "land": "cappadocia",
+    "name": "Cappadocia"
+   },
+   {
+    "land": "loess",
+    "name": "Loess Plateau, China"
+   },
+   {
+    "land": "nevada",
+    "name": "Nevada ranges"
+   }
+  ],
+  "temperate_dry@steep": [
+   {
+    "filters": {
+     "canyon": {
+      "a": 0.4183984,
+      "b": 0.4726634,
+      "shape": 0.7759503,
+      "size": 0.33555353,
+      "strength": 0.29534173,
+      "where": "steep"
+     }
+    },
+    "name": "Base",
+    "on": false
+   }
+  ],
+  "temperate_wet": [
+   {
+    "filters": {
+     "denoise": {
+      "a": 0.5434731,
+      "b": 0.30532205,
+      "level": 1,
+      "shape": 0.5580124,
+      "size": 0.24903698,
+      "strength": 0.52267706
+     },
+     "sediment_flows": {
+      "a": 0.6340289,
+      "b": 0.40753612,
+      "level": 1,
+      "shape": 0.8247684,
+      "size": 0.8140116,
+      "strength": 0.727559,
+      "vary": true
+     },
+     "voronoi": {
+      "a": 0.2058311,
+      "b": 0.763333,
+      "shape": 0.76178586,
+      "size": 0.6198231,
+      "strength": 0.54201317,
+      "vary": true
+     }
+    },
+    "name": "Base",
+    "on": false
+   }
+  ],
+  "temperate_wet@flat": [
+   {
+    "filters": {
+     "terrace_steep": {
+      "a": 0.39266127,
+      "b": 0.20959197,
+      "shape": 0.40643898,
+      "size": 0.61536074,
+      "strength": 0.72710586,
+      "where": "flat"
+     }
+    },
+    "name": "Base",
+    "on": false
+   }
+  ],
+  "temperate_wet@lowlands": [
+   {
+    "filters": {
+     "deflate": {
+      "a": 0.5471316,
+      "b": 0.43043715,
+      "level": 1,
+      "shape": 0.34763515,
+      "size": 0.8438256,
+      "strength": 0.88134813,
+      "where": "lowlands"
+     }
+    },
+    "name": "Base"
+   },
+   {
+    "filters": {
+     "deflate": {
+      "a": 0.5471316,
+      "b": 0.43043715,
+      "level": 1,
+      "shape": 0.34763515,
+      "size": 0.8438256,
+      "strength": 0.88134813,
+      "where": "lowlands"
+     }
+    },
+    "land": "made_realms_temperate_wet_low",
+    "name": "Realms"
+   },
+   {
+    "filters": {
+     "deflate": {
+      "a": 0.5471316,
+      "b": 0.43043715,
+      "level": 1,
+      "shape": 0.34763515,
+      "size": 0.8438256,
+      "strength": 0.88134813,
+      "where": "lowlands"
+     }
+    },
+    "land": "made_fantasy_temperate_wet_low",
+    "name": "Fantasy"
+   }
+  ],
+  "temperate_wet@mountains": [
+   {
+    "filters": {
+     "inflate": {
+      "a": 0.39023954,
+      "b": 0.41787264,
+      "shape": 0.39418337,
+      "size": 0.21292064,
+      "strength": 0.55343544,
+      "where": "mountains"
+     }
+    },
+    "name": "Base"
+   },
+   {
+    "filters": {
+     "inflate": {
+      "a": 0.39023954,
+      "b": 0.41787264,
+      "shape": 0.39418337,
+      "size": 0.21292064,
+      "strength": 0.55343544,
+      "where": "mountains"
+     }
+    },
+    "land": "made_realms_temperate_wet",
+    "name": "Realms"
+   },
+   {
+    "filters": {
+     "inflate": {
+      "a": 0.39023954,
+      "b": 0.41787264,
+      "shape": 0.39418337,
+      "size": 0.21292064,
+      "strength": 0.55343544,
+      "where": "mountains"
+     }
+    },
+    "land": "made_fantasy_temperate_wet",
+    "name": "Fantasy"
+   },
+   {
+    "land": "smokies",
+    "name": "Great Smoky Mountains"
+   },
+   {
+    "land": "zhangjiajie",
+    "name": "Zhangjiajie"
+   },
+   {
+    "land": "scotland",
+    "name": "Scottish Highlands"
+   },
+   {
+    "land": "blue_mountains",
+    "name": "Blue Mountains, Australia"
+   },
+   {
+    "land": "japan_alps",
+    "name": "Japanese Alps"
+   },
+   {
+    "land": "cascades",
+    "name": "North Cascades"
+   }
+  ],
+  "temperate_wet@steep": [
+   {
+    "filters": {
+     "ridged_flows": {
+      "a": 0.7007231,
+      "b": 0.38828373,
+      "shape": 0.84084,
+      "size": 0.77289605,
+      "strength": 0.42065826,
+      "vary": true,
+      "where": "steep"
+     }
+    },
+    "name": "Base",
+    "on": false
+   }
+  ]
+ },
+ "split": true,
+ "stack": {
+  "cold_dry/angle_blur": {
+   "a": 0.2293309,
+   "b": 0.4185949,
+   "level": 2,
+   "shape": 0.42286235,
+   "size": 0.49588016,
+   "strength": 0.27296972
+  },
+  "cold_dry/fill_soft": {
+   "a": 0.5443199,
+   "b": 0.45515406,
+   "shape": 0.2885771,
+   "size": 0.79632676,
+   "strength": 0.36037615
+  },
+  "cold_dry/squeeze": {
+   "a": 0.2260984,
+   "b": 0.51351595,
+   "level": 2,
+   "shape": 0.8091835,
+   "size": 0.49343905,
+   "strength": 0.6006769
+  },
+  "cold_dry@lowlands/streaks": {
+   "a": 0.7972265,
+   "b": 0.69793,
+   "level": 1,
+   "shape": 0.41476136,
+   "size": 0.3372023,
+   "strength": 0.25080588,
+   "where": "lowlands"
+  },
+  "cold_dry@mountains/angle_break": {
+   "level": 1,
+   "strength": 0.5,
+   "where": "mountains"
+  },
+  "cold_dry@mountains/distortion": {
+   "level": 1,
+   "params": {
+    "length": 30.0,
+    "octaves": 5.0,
+    "scale": 13.0
+   },
+   "steps": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.46576625
+   ],
+   "strength": 0.5689685,
+   "where": "mountains"
+  },
+  "cold_dry@mountains/kuwahara": {
+   "level": 1,
+   "params": {
+    "hardness": 1.0,
+    "kernel": 5.0,
+    "passes": 2.0,
+    "sharpness": 15.0
+   },
+   "steps": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.49215218
+   ],
+   "strength": 0.3201867,
+   "where": "mountains"
+  },
+  "cold_dry@mountains/noise_phasor": {
+   "a": 0.6993605,
+   "b": 0.22609071,
+   "level": 2,
+   "shape": 0.17590305,
+   "size": 0.5110849,
+   "strength": 0.5892787,
+   "where": "mountains"
+  },
+  "cold_dry@mountains/ridged": {
+   "level": 1,
+   "steps": [
+    0.43655324,
+    0.13782662,
+    0.6711996,
+    0.053014655,
+    0.017205155
+   ],
+   "strength": 0.5,
+   "where": "mountains"
+  },
+  "cold_dry@mountains/ridged_flows": {
+   "level": 1,
+   "params": {
+    "depth": 2.161,
+    "erosion": 1.656,
+    "evaporation": 0.0,
+    "flow_cutoff": 0.664,
+    "iterations": 1.0,
+    "rain": 0.495,
+    "sediment": 0.19,
+    "smoothness": 0.189,
+    "viscosity": 1.0
+   },
+   "strength": 2.208,
+   "where": "mountains"
+  },
+  "cold_dry@mountains/strata": {
+   "bleed": 1.0,
+   "combine": 1,
+   "cover": 0.57319474,
+   "fade": 1.0,
+   "level": 1,
+   "params": {
+    "direction": 242.31038,
+    "gain": 0.6444986,
+    "iterations": 6.0,
+    "lacunarity": 2.773282,
+    "octaves": 1.9011631,
+    "rotation": 20.71597,
+    "spacing": 64.0,
+    "tilt": 70.07654,
+    "width_max": 100.0,
+    "width_min": 22.923508,
+    "wobble": 22.640802,
+    "wobble_size": 512.0
+   },
+   "place": 1,
+   "placeSize": 0.8314001,
+   "steps": [
+    0.05112994,
+    0.0,
+    0.298027,
+    0.18211733,
+    0.11332539
+   ],
+   "strength": 2.3387115,
+   "where": "mountains"
+  },
+  "cold_dry@mountains/voronoi": {
+   "level": 1,
+   "params": {
+    "cell": 57.795753,
+    "distance": 0.93859816,
+    "falloff": 1.0,
+    "height": 25.500706
+   },
+   "place": 2,
+   "steps": [
+    0.50251806,
+    0.18305968,
+    0.13405721,
+    0.076573536,
+    0.048302878
+   ],
+   "strength": 0.24951006,
+   "where": "mountains"
+  },
+  "cold_wet/denoise": {
+   "a": 0.77837884,
+   "b": 0.5983994,
+   "shape": 0.6694937,
+   "size": 0.4329199,
+   "strength": 0.41732007
+  },
+  "cold_wet/noise_ridged": {
+   "a": 0.26065704,
+   "b": 0.36202615,
+   "level": 1,
+   "shape": 0.45644322,
+   "size": 0.27084357,
+   "strength": 0.33055764,
+   "vary": true
+  },
+  "cold_wet/scatter": {
+   "a": 0.7121492,
+   "b": 0.4845066,
+   "level": 2,
+   "shape": 0.6076553,
+   "size": 0.80512977,
+   "strength": 0.805554
+  },
+  "cold_wet@flat/soft_flows": {
+   "a": 0.34869727,
+   "b": 0.75037277,
+   "level": 1,
+   "shape": 0.8445641,
+   "size": 0.60358083,
+   "strength": 0.82497287,
+   "where": "flat"
+  },
+  "cold_wet@lowlands/wind": {
+   "a": 0.5525672,
+   "b": 0.47708613,
+   "shape": 0.24172102,
+   "size": 0.7367188,
+   "strength": 0.30716667,
+   "vary": true,
+   "where": "lowlands"
+  },
+  "cold_wet@mountains/inflate": {
+   "a": 0.61290115,
+   "b": 0.51943445,
+   "level": 2,
+   "shape": 0.6651013,
+   "size": 0.8147259,
+   "strength": 0.37535653,
+   "where": "mountains"
+  },
+  "hot_dry/crater": {
+   "a": 0.39915356,
+   "b": 0.74767655,
+   "level": 2,
+   "shape": 0.7462112,
+   "size": 0.46988732,
+   "strength": 0.5812485,
+   "vary": true
+  },
+  "hot_dry/dunes": {
+   "a": 0.5363659,
+   "b": 0.2311877,
+   "level": 1,
+   "shape": 0.7391722,
+   "size": 0.57680047,
+   "strength": 0.67866457
+  },
+  "hot_dry@flat/noise_ridged": {
+   "a": 0.20090233,
+   "b": 0.40731552,
+   "level": 1,
+   "shape": 0.2617407,
+   "size": 0.54123545,
+   "strength": 0.39643377,
+   "where": "flat"
+  },
+  "hot_dry@mountains/chipped": {
+   "a": 0.5847749,
+   "b": 0.64760906,
+   "level": 1,
+   "shape": 0.23570327,
+   "size": 0.21793842,
+   "strength": 0.80133826,
+   "vary": true,
+   "where": "mountains"
+  },
+  "hot_dry@mountains/deflate": {
+   "a": 0.51150495,
+   "b": 0.69532555,
+   "shape": 0.49136966,
+   "size": 0.41286328,
+   "strength": 0.3777079,
+   "where": "mountains"
+  },
+  "hot_wet/angle_blur": {
+   "a": 0.2293309,
+   "b": 0.4185949,
+   "level": 2,
+   "shape": 0.42286235,
+   "size": 0.49588016,
+   "strength": 0.27296972
+  },
+  "hot_wet/fill_soft": {
+   "a": 0.5443199,
+   "b": 0.45515406,
+   "shape": 0.2885771,
+   "size": 0.79632676,
+   "strength": 0.36037615
+  },
+  "hot_wet/squeeze": {
+   "a": 0.2260984,
+   "b": 0.51351595,
+   "level": 2,
+   "shape": 0.8091835,
+   "size": 0.49343905,
+   "strength": 0.6006769
+  },
+  "hot_wet@flat/noise_simplex": {
+   "a": 0.2585018,
+   "b": 0.6085296,
+   "level": 2,
+   "shape": 0.3624999,
+   "size": 0.8262836,
+   "strength": 0.5183046,
+   "where": "flat"
+  },
+  "hot_wet@mountains/denoise": {
+   "a": 0.71441174,
+   "b": 0.35791978,
+   "level": 2,
+   "shape": 0.19002521,
+   "size": 0.79712975,
+   "strength": 0.7166636,
+   "where": "mountains"
+  },
+  "hot_wet@mountains/inflate": {
+   "a": 0.43684524,
+   "b": 0.40528953,
+   "level": 2,
+   "shape": 0.5037561,
+   "size": 0.43574935,
+   "strength": 0.29936406,
+   "vary": true,
+   "where": "mountains"
+  },
+  "hot_wet@steep/ledges": {
+   "a": 0.70679766,
+   "b": 0.7270245,
+   "shape": 0.429577,
+   "size": 0.34222573,
+   "strength": 0.7246589,
+   "where": "steep"
+  },
+  "temperate_dry/rocky_cliffs": {
+   "a": 0.5792616,
+   "b": 0.2988287,
+   "level": 2,
+   "shape": 0.6460436,
+   "size": 0.7911509,
+   "strength": 0.6215427
+  },
+  "temperate_dry/smooth": {
+   "a": 0.35518014,
+   "b": 0.59449255,
+   "level": 1,
+   "shape": 0.39279854,
+   "size": 0.20341177,
+   "strength": 0.5127287
+  },
+  "temperate_dry/voronoi": {
+   "a": 0.6898276,
+   "b": 0.38355142,
+   "level": 2,
+   "shape": 0.16219868,
+   "size": 0.73055184,
+   "strength": 0.71204865
+  },
+  "temperate_dry@lowlands/voronoi": {
+   "a": 0.2297137,
+   "b": 0.79040825,
+   "level": 1,
+   "shape": 0.5152302,
+   "size": 0.34934253,
+   "strength": 0.27718028,
+   "where": "lowlands"
+  },
+  "temperate_dry@mountains/ledges": {
+   "a": 0.35035703,
+   "b": 0.3521694,
+   "level": 2,
+   "shape": 0.550432,
+   "size": 0.36179125,
+   "strength": 0.5647813,
+   "where": "mountains"
+  },
+  "temperate_dry@steep/canyon": {
+   "a": 0.4183984,
+   "b": 0.4726634,
+   "shape": 0.7759503,
+   "size": 0.33555353,
+   "strength": 0.29534173,
+   "where": "steep"
+  },
+  "temperate_wet/denoise": {
+   "a": 0.5434731,
+   "b": 0.30532205,
+   "level": 1,
+   "shape": 0.5580124,
+   "size": 0.24903698,
+   "strength": 0.52267706
+  },
+  "temperate_wet/sediment_flows": {
+   "a": 0.6340289,
+   "b": 0.40753612,
+   "level": 1,
+   "shape": 0.8247684,
+   "size": 0.8140116,
+   "strength": 0.727559,
+   "vary": true
+  },
+  "temperate_wet/voronoi": {
+   "a": 0.2058311,
+   "b": 0.763333,
+   "shape": 0.76178586,
+   "size": 0.6198231,
+   "strength": 0.54201317,
+   "vary": true
+  },
+  "temperate_wet@flat/terrace_steep": {
+   "a": 0.39266127,
+   "b": 0.20959197,
+   "shape": 0.40643898,
+   "size": 0.61536074,
+   "strength": 0.72710586,
+   "where": "flat"
+  },
+  "temperate_wet@lowlands/deflate": {
+   "a": 0.5471316,
+   "b": 0.43043715,
+   "level": 1,
+   "shape": 0.34763515,
+   "size": 0.8438256,
+   "strength": 0.88134813,
+   "where": "lowlands"
+  },
+  "temperate_wet@mountains/inflate": {
+   "a": 0.39023954,
+   "b": 0.41787264,
+   "shape": 0.39418337,
+   "size": 0.21292064,
+   "strength": 0.55343544,
+   "where": "mountains"
+  },
+  "temperate_wet@steep/ridged_flows": {
+   "a": 0.7007231,
+   "b": 0.38828373,
+   "shape": 0.84084,
+   "size": 0.77289605,
+   "strength": 0.42065826,
+   "vary": true,
+   "where": "steep"
+  }
+ }
+}

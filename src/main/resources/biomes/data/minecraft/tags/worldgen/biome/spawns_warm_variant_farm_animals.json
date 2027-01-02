@@ -1,0 +1,77 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "wythers:badlands",
+   "required": false
+  },
+  {
+   "id": "wythers:bamboo_jungle",
+   "required": false
+  },
+  {
+   "id": "wythers:desert",
+   "required": false
+  },
+  {
+   "id": "wythers:eroded_badlands",
+   "required": false
+  },
+  {
+   "id": "wythers:jungle",
+   "required": false
+  },
+  {
+   "id": "wythers:mangrove_swamp",
+   "required": false
+  },
+  {
+   "id": "wythers:savanna",
+   "required": false
+  },
+  {
+   "id": "wythers:savanna_plateau",
+   "required": false
+  },
+  {
+   "id": "wythers:sparse_jungle",
+   "required": false
+  },
+  {
+   "id": "wythers:windswept_savanna",
+   "required": false
+  },
+  {
+   "id": "wythers:wooded_badlands",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:tower_karst",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:orchid_jungle",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:jacaranda_savanna",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:sunstone_garden",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:thunderfern_jungle",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:thornveld",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:mangrove_mire",
+   "required": false
+  }
+ ]
+}

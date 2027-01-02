@@ -1,0 +1,72 @@
+{
+ "values": [
+  {
+   "id": "still_life_wythers:gloomwood",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:gloomwood_hollow",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:blackthorn_thicket",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:gloomwood_hill",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:violet_elderwood",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:violet_glade",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:moonlit_grove",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:goldleaf_vale",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:goldleaf_meadow",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:crimson_grove",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:gloomwood_edge",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:elderwood_edge",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:goldleaf_edge",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:glowcap_edge",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:glowcap_marsh",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:glowcap_fen",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:glowcap_hollow",
+   "required": false
+  }
+ ]
+}

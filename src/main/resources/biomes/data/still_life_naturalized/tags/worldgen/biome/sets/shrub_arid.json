@@ -1,0 +1,16 @@
+{
+ "values": [
+  {
+   "id": "wythers:wooded_badlands",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:sunstone_garden",
+   "required": false
+  },
+  {
+   "id": "still_life_wythers:tallgrass_steppe",
+   "required": false
+  }
+ ]
+}
