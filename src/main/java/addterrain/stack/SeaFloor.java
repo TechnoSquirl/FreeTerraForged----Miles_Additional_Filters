@@ -109,14 +109,15 @@ public final class SeaFloor {
             // ledges: the slope gathered into steps, their edges ragged, each stretch's of its own height
             double step = 4.4 + 2.0 * noise(this.seed + 5, x / 260.0, z / 260.0, 0.1), f = depth / step + 0.45 * noise(this.seed + 6, x / 34.0, z / 34.0, 0.7) + 0.14 * noise(this.seed + 7, x / 9.0, z / 9.0, 0.4);
             double t = f - Math.floor(f);
-            to += m * step * (smoothstep(0.35, 1.0, t) - t) * (0.55 + 0.45 * noise(this.seed + 8, x / 70.0, z / 70.0, 0.9));
+            to += m * step * (smoothstep(0.1, 1.0, t) - t) * (0.55 + 0.45 * noise(this.seed + 8, x / 70.0, z / 70.0, 0.9));
             // the platform under the cliffs goes down to lower ones, along lines that wander, worn to a slope: here shorter and there long
             // (the user, world 69: "it should be smooth ... gradual erroded transition")
             double away = -distance, sheer = 20.0 + 22.0 * smoothstep(-0.25, 0.35, noise(this.seed + 15, x / 85.0, z / 85.0, 0.2));
             double first = 22.0 + 20.0 * noise(this.seed + 16, x / 75.0, z / 75.0, 0.6) + 5.0 * noise(this.seed + 17, x / 17.0, z / 17.0, 0.1);
             double second = first + 42.0 + 26.0 * noise(this.seed + 18, x / 90.0, z / 90.0, 0.3);
             // (never more than the floor is deep already: it comes on as a slope)
-            to += in * rugged * out * this.more() * ((4.2 + 2.6 * noise(this.seed + 19, x / 130.0, z / 130.0, 0.5)) * smoothstep(first, first + sheer, away)
+            // (and they run out before the ledges end, or the floor broke off there: world 70, 100951 -2238)
+            to += in * rugged * out * smoothstep(60.0, 26.0, depth) * this.more() * ((4.2 + 2.6 * noise(this.seed + 19, x / 130.0, z / 130.0, 0.5)) * smoothstep(first, first + sheer, away)
                 + (4.8 + 3.0 * noise(this.seed + 20, x / 130.0, z / 130.0, 0.5)) * smoothstep(second, second + sheer, away));
             // hollows the sea has ground out, and narrow channels
             double deep = m * smoothstep(3.0, 6.0, depth) * Math.min(1.6, this.much);
@@ -125,12 +126,13 @@ public final class SeaFloor {
             to += deep * 3.2 * channel * channel * (3.0 - 2.0 * channel);
             to += m * 0.8 * noise(this.seed + 11, x / 6.5, z / 6.5, 0.3);
         } else {
-            double reef = this.reefs(x, z);
+            // (built up from a floor the light reaches, none out of the deep: a wall fell off behind it)
+            double reef = this.reefs(x, z) * smoothstep(62.0, 20.0, depth);
             if (reef > 0.0) {
                 // the lagoon: a level floor of sand, here deeper and there a shoal, as far as the reef
                 double off = -distance - 82.0 - 22.0 * noise(this.seed + 2, x / 110.0, z / 110.0, 0.5), lagoon = smoothstep(6.0, -14.0, off);
                 double level = 6.2 + 2.2 * noise(this.seed + 12, x / 58.0, z / 58.0, 0.4), flat = to + (Math.min(to, level) - to) * lagoon;
-                double crest = 2.3 + 1.1 * noise(this.seed + 13, x / 13.0, z / 13.0, 0.2), c = this.crest(distance, x, z);
+                double crest = 2.3 + 1.1 * noise(this.seed + 13, x / 13.0, z / 13.0, 0.2), c = this.crest(distance, x, z) * smoothstep(36.0, 12.0, depth);
                 to += reef * in * (flat + (Math.min(flat, crest) - flat) * c - to);
             }
             // (and the sand has banks of its own)

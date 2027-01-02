@@ -223,9 +223,9 @@ class BigPassTest {
                     here++;
                     sea++;
                     if ((is.height - ours.levels.water) / ours.levels.unit > 1.0F) {
-                        // (the rock of a rocky shore, low in its shallows, is meant to be there)
+                        // (the rock of a rocky shore, low in its shallows, and that of tide pools are meant to be there)
                         int up = Math.round((is.height - ours.levels.water) / ours.levels.unit);
-                        boolean ledge = big.ledgeAt((int) x, (int) z, up);
+                        boolean ledge = big.ledgeAt((int) x, (int) z, up) || big.tidePools().rockAt(x, z, up);
                         raised += ledge ? 0 : 1;
                         System.out.printf("raised at %.0f %.0f: %.1f to %d, ledge %b, shore %.0f, arch %b%n", x, z, before, up, ledge, big.shore().distance(x, z), big.headlands().reaches(x, z));
                     }

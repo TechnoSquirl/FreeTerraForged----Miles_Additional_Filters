@@ -42,10 +42,10 @@ public final class Headland {
    static final double FOOT = 14.0;
    /**
     * How much farther its foot runs on down as a slope where the sea is deep: off an isle that may stand in the deepest (world 69, 89774 -25
-    * -1779: it was cut off 17 blocks deep, a wall of sixty blocks under it), and along the coast.
+    * -1779: it was cut off 17 blocks deep, a wall of sixty blocks under it), and along the coast (world 70, 101002 -2260).
     */
-   private static final int DOWN_ISLE = 62, DOWN_COAST = 14;
-   private final int down;
+   private static final int DOWN_ISLE = 62, DOWN_COAST = 72;
+   final int down;
 
    /** How far past its tip it is made. */
    private static final double PAST = FOOT + 3.0;
@@ -487,10 +487,34 @@ public final class Headland {
       return -2.2 + 4.8 * heap - 0.7 * Math.abs(s + 0.5) - (this.isle != null ? 0.12 : 0.3) * Math.pow(Math.max(0.0, -5.0 - s), 2.0) + 0.7 * ArchNoise.noise(this.seed + 13, x / 3.5, z / 3.5, 0.5);
    }
 
+   /** How deep its foot lies e blocks out from its rock where it runs out shortest (blocks over the sea). */
+   private static double sunk(double e) {
+      return e < 5.0 ? -0.8 - 0.5 * e : -3.3 - 1.15 * (e - 5.0);
+   }
+
+   /**
+    * Its foot under the sea e blocks out from its rock (that standing at mx, mz), over a floor at to: never a ring of one breadth (the user,
+    * world 70, 101015 -1579). What falls off it lies short and steep on the side the sea comes from and runs far out smooth behind it, more
+    * off one than off another, with channels worn down it and banks. Far out only over a shallow floor: into the deep it goes down steeper.
+    */
+   private double foot(double e, double to, double x, double z, double mx, double mz, long own) {
+      if (e <= 0.0 || to < -200.0) {
+         return sunk(Math.max(0.0, e));
+      }
+      double dx = x - mx, dz = z - mz, far = Math.max(1.0, Math.hypot(dx, dz)), way = 6.2832 * ArchNoise.unit(own, 71, 0), lee = (dx * Math.cos(way) + dz * Math.sin(way)) / far;
+      double runs = 1.5 * ArchNoise.unit(own, 72, 0) - 0.55 + 0.55 * lee + 0.9 * ArchNoise.noise(this.seed + 41, x / 62.0, z / 62.0, 0.4) + 0.35 * ArchNoise.noise(this.seed + 42, x / 23.0, z / 23.0, 0.8);
+      // (shorter only little by little the deeper the floor: where that falls away steeply the foot broke off; and down to it before it ends)
+      double deep = ArchNoise.smoothstep(-4.0, -20.0, to), ends = 1.0 - deep * (1.0 - ArchNoise.smoothstep(74.0, 12.0, e));
+      double longer = 1.0 + 4.6 * ArchNoise.smoothstep(-0.25, 1.1, runs) * ArchNoise.smoothstep(-85.0, -5.0, to) * ends;
+      double much = ArchNoise.smoothstep(2.0, 16.0, e) * ArchNoise.smoothstep(86.0, 60.0, e), channel = Math.max(0.0, 1.0 - Math.abs(ArchNoise.noise(this.seed + 43, x / 33.0, z / 33.0, 0.7)) / 0.24);
+      double worn = much * (2.2 * ArchNoise.noise(this.seed + 44, x / 30.0, z / 30.0, 0.2) + 1.1 * ArchNoise.noise(this.seed + 45, x / 10.0, z / 10.0, 0.6) - 2.0 * channel * channel * (3.0 - 2.0 * channel));
+      return Math.min(-0.8, sunk(e / longer) + worn);
+   }
+
    /** The face at s blocks in from the outline under a top t: steep, in level ledges, its brow rounded; past the outline a shelf. */
    private double face(double s, double t, double steep, double brow, double x, double z) {
       if (s <= 0.0) {
-         return s > -5.0 ? -0.8 + 0.5 * s : s > -11.0 ? -3.3 + 1.5 * (s + 5.0) : -12.3 + 1.15 * (s + 11.0);
+         return sunk(-s);
       }
       // beds of uneven thickness, hard ones standing out as ledges here and hardly showing there
       double q = s * steep, band = 7.0 + 2.0 * ArchNoise.noise(this.seed + 4, x / 90.0, z / 90.0, 0.5);
@@ -523,6 +547,7 @@ public final class Headland {
       double u = this.u(x, z), v0 = this.v(x, z);
       double best = Double.NEGATIVE_INFINITY;
       double foot = FOOT + this.down;
+      boolean sea = to > -200.0;
       if (u > -this.back() && u < this.length + PAST + this.down) {
          double v = this.along(u, v0, x, z), out = this.out(v), in = out - u;
          double e = 1.5, slope = (this.out(v + e) - this.out(v - e)) / (2 * e), s = in / Math.sqrt(1.0 + slope * slope);
@@ -536,12 +561,21 @@ public final class Headland {
                off = Math.min(off, Math.hypot(Math.max(0.0, Math.abs(v) - this.halfWidth(Math.max(4.0, this.length - d), v < 0.0 ? -1 : 1)), u - this.length + d));
             }
             s = aside > 0.0 || u > this.length ? -off : s;
-         } else if (out < 9.0 && u > 0.0) {
-            // out here the outline runs along the coast: how far past its flank a place lies, so that its foot runs out and is not cut off
-            // (world 62, 97301 -1726), nor a row of stones lies all along the old edge (world 66, 92477 -1306)
+         } else if (u > 0.0) {
+            // how far past its flank a place lies, straight out from it; where the outline runs along the coast that is along the coast, so that
+            // its foot runs out and is not cut off (world 62, 97301 -1726), nor a row of stones lies all along the old edge (world 66, 92477 -1306)
             double aside = Math.abs(v) - this.halfWidth(Math.max(4.0, u), v < 0.0 ? -1 : 1);
-            if (in < 0.0 || aside > 0.0) {
-               s = Math.min(s, -ArchNoise.smoothstep(9.0, 4.0, out) * aside);
+            if (aside > 0.0) {
+               double away = Math.max(0.0, -in), straight = away * aside / Math.max(1.0E-6, Math.hypot(away, aside));
+               s = -straight - (aside - straight) * ArchNoise.smoothstep(14.0, 3.0, out);
+            }
+            if (u > this.length - 6.0) {
+               // (round its blunt tip, not square)
+               double off = Double.MAX_VALUE;
+               for (double d = 1.0; d < 8.0; d += 2.0) {
+                  off = Math.min(off, Math.hypot(Math.max(0.0, Math.abs(v) - this.halfWidth(Math.max(4.0, this.length - d), v < 0.0 ? -1 : 1)), Math.max(0.0, u - this.length + d)));
+               }
+               s = off > 0.0 && s < 0.0 ? s + (-off - s) * ArchNoise.smoothstep(this.length - 6.0, this.length + 6.0, u) : s;
             }
          }
          // (past its tip it lies at least so far out)
@@ -550,15 +584,17 @@ public final class Headland {
             double t = this.top(u, v0), much = this.much(out, u);
             // the place of the outline straight out from here: its gullies, and how steep the face is there (sheer here, slumped there)
             double l = Math.sqrt(1.0 + slope * slope), far = Math.max(0.0, Math.min(s, 30.0)), pu = u + far / l, pv = v0 - far * slope / l;
-            double worn = s - this.gully(pu, pv, Math.max(1.0, t)), slump = 1.05 + 0.45 * ArchNoise.noise(this.seed + 3, pu / 36.0, pv / 36.0, 0.7);
-            h = this.face(worn, Math.max(1.0, t), Math.max(1.1, this.steep * slump), 6.0 + 5.0 * slump, x, z);
+            double worn = s - this.gully(pu, pv, Math.max(1.0, t)) * ArchNoise.smoothstep(-14.0, 0.0, s), slump = 1.05 + 0.45 * ArchNoise.noise(this.seed + 3, pu / 36.0, pv / 36.0, 0.7);
+            h = worn <= 0.0 && sea ? this.foot(-worn, to, x, z, this.x, this.z, this.seed) : this.face(worn, Math.max(1.0, t), Math.max(1.1, this.steep * slump), 6.0 + 5.0 * slump, x, z);
             if (u > 0.0 || this.isle != null) {
                h = Math.max(h, this.apron(worn, x, z) - 5.0 * this.mouth(u));
             }
             // where it flares into the coast it fades out into the land there
             double low = this.isle != null ? Math.min(h, -1.0) : Double.NEGATIVE_INFINITY;
             // (its foot too, or a row of posts stood along there: world 69, 95177 60 211)
-            h = to > -30.0 && h > to && (h > 0.0 || this.isle == null) ? to + (h - to) * much : h <= 0.0 ? h : h * much;
+            // (under the water it lies all round it, once clear of the coast)
+            double lies = h > 0.0 ? much : Math.max(much, ArchNoise.smoothstep(0.0, 16.0, u));
+            h = sea && h > to && (h > 0.0 || this.isle == null) ? to + (h - to) * lies : h <= 0.0 ? h : h * much;
             // (never lower than its own foot, or a wall stood where that begins)
             h = Math.max(h, low);
             if (this.gap != null && u > this.gap[0] - 12.0 && u < this.gap[1] + 12.0) {
@@ -586,13 +622,20 @@ public final class Headland {
          double ca = p / k.a / about, sa = q / k.b / about;
          r /= 0.97 + 0.15 * ArchNoise.noise(k.seed + 1, 1.3 * ca, 1.3 * sa, 0.5) + 0.05 * ArchNoise.noise(k.seed + 2, 3.1 * ca, 3.1 * sa, 0.5);
          double cleft = Math.max(0.0, 1.0 - Math.abs(ArchNoise.noise(k.seed + 3, 1.7 * ca, 1.7 * sa, 0.2)) / 0.22);
-         double s = (1.0 - r) * size + 1.3 * ArchNoise.noise(this.seed + 31, x / 7.0, z / 7.0, 0.4) - Math.min(3.0, 0.2 * size) * cleft;
+         double s = (r > 1.0 ? -Math.hypot(p, q) * (1.0 - 1.0 / r) : (1.0 - r) * size) + 1.3 * ArchNoise.noise(this.seed + 31, x / 7.0, z / 7.0, 0.4) - Math.min(3.0, 0.2 * size) * cleft;
          double t = Math.max(1.5, k.top * Math.max(0.8 * this.rootHeight, smoothMin(this.land(FROM, k.v + 0.5 * dv), this.rootHeight, 4.0)));
          double way = 6.2832 * ArchNoise.unit(k.seed, 4, 0), low = Math.max(0.0, 0.75 * ArchNoise.unit(k.seed, 5, 0) - 0.25);
          t *= 1.0 - low * ArchNoise.smoothstep(-0.1, 0.35, (p * Math.cos(way) + q * Math.sin(way)) / size);
          t += Math.min(1.8, 0.08 * t) * ArchNoise.noise(this.seed + 32, x / 5.0, z / 5.0, 0.6);
          double sheer = 1.1 + 0.6 * ArchNoise.noise(k.seed + 6, 1.1 * ca, 1.1 * sa, 0.8);
-         best = Math.max(best, Math.max(this.face(s, Math.max(1.5, t), Math.max(5.0, 5.4 * t / size) * sheer, Math.min(3.0, 0.2 * size), x, z), this.apron(s, x, z)));
+         double rock = s <= 0.0 && sea ? this.foot(-s, to, x, z, this.ox + k.u * this.cos - k.v * this.sin, this.oz + k.u * this.sin + k.v * this.cos, k.seed)
+            : this.face(s, Math.max(1.5, t), Math.max(5.0, 5.4 * t / size) * sheer, Math.min(3.0, 0.2 * size), x, z);
+         best = Math.max(best, Math.max(rock, this.apron(s, x, z)));
+      }
+      if (sea && best < -1.0 && to < -1.0 && best > to - 3.0) {
+         // it goes over into the floor with no crease
+         double m = Math.max(best, to), t = Math.max(0.0, 1.0 - Math.abs(best - to) / 3.0);
+         best = m + 0.75 * t * t * ArchNoise.smoothstep(-1.0, -4.0, m);
       }
       return best;
    }
@@ -612,7 +655,8 @@ public final class Headland {
       past += ArchNoise.smoothstep(2.0, 12.0, past) * (7.0 * ArchNoise.noise(this.seed + 37, x / 29.0, z / 29.0, 0.3) + 2.5 * ArchNoise.noise(this.seed + 38, x / 9.0, z / 9.0, 0.6));
       double in = Math.max(0.0, -u - 2.0), h = 2.3 - 0.07 * in - 0.004 * in * in - 0.13 * Math.max(0.0, past) - 0.004 * past * Math.max(0.0, past) - 0.16 * Math.max(0.0, u - this.strand) - 0.008 * Math.pow(Math.max(0.0, u - this.strand), 2.0)
          + 0.5 * ArchNoise.noise(this.seed + 33, x / 16.0, z / 16.0, 0.3);
-      return h < -14.0 ? Double.NEGATIVE_INFINITY : h;
+      // (on down to the floor however deep it lies: it broke off fourteen down)
+      return h < -75.0 ? Double.NEGATIVE_INFINITY : h;
    }
 
    /** Whether sand lies at a place along its side. */

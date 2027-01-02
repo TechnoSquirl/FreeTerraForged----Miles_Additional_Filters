@@ -86,4 +86,46 @@ class BeachesTest {
       }
       assertTrue(rows > 300 && same > 0.98 * 35 * rows, same / 35.0 / rows + " the same");
    }
+
+   /** The greatest step under the water, block by block, where the floor lies at the given height before the beach. */
+   private static double steepest(Beaches beaches, Shore.Land floor, int x0, int x1, int z1) {
+      double most = 0.0;
+      for (int z = 0; z < z1; z += 5) {
+         float was = Float.NaN;
+         for (int x = x0; x < x1; x++) {
+            float raw = floor.at(x, z), h = beaches.apply(raw, raw, x, z);
+            most = Math.max(most, Float.isNaN(was) ? 0.0 : Math.abs(h - was));
+            was = h;
+         }
+      }
+      return most;
+   }
+
+   @Test
+   @DisplayName("Where the floor falls off steeply a beach runs out into it, no line at some depth (the user, world 70: a straight wall under water)")
+   void noLineOverTheDeep() {
+      Shore.Land steep = (x, z) -> (float) (x < 0 ? Math.min(3.0, 0.6 - 0.02 * x) : -1.1 * x - 0.5);
+      Beaches b = new Beaches(31L, steep, new Shore(steep, (x, z) -> 0.0), (x, z) -> -1.0);
+      double most = steepest(b, steep, 2, 60, 3000);
+      System.out.printf("BEACH over the deep: a step of %.1f at most%n", most);
+      assertTrue(most < 3.0, "a step of " + most);
+   }
+
+   @Test
+   @DisplayName("Round a speck of land the shore's own distances leave out a beach ends gently too, not at the edge of a tile")
+   void noLineRoundASpeck() {
+      Shore.Land speck = (x, z) -> (float) (Math.hypot(x - 150, z - 288) < 9.0 ? 1.0 : x < 0 ? 2.0 : -14.0);
+      Beaches b = new Beaches(31L, speck, new Shore((x, z) -> x < 0 ? 2.0F : -14.0F, (x, z) -> 0.0), (x, z) -> -1.0);
+      double most = 0.0;
+      for (int z = 100; z < 480; z += 3) {
+         float was = Float.NaN;
+         for (int x = 20; x < 460; x++) {
+            float raw = speck.at(x, z), h = raw > 0.0F ? Float.NaN : b.apply(raw, raw, x, z);
+            most = Math.max(most, Float.isNaN(was) || Float.isNaN(h) ? 0.0 : Math.abs(h - was));
+            was = h;
+         }
+      }
+      System.out.printf("BEACH round a speck: a step of %.1f at most%n", most);
+      assertTrue(most < 1.5, "a step of " + most);
+   }
 }

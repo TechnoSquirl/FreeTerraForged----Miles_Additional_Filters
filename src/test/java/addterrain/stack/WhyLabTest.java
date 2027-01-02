@@ -40,6 +40,16 @@ class WhyLabTest {
                     for (Isle isle : big.isles().around(x, z)) {
                         System.out.printf("WHYISLE %d %d %.1f %s%n", x, z, isle.height(x, z), isle);
                     }
+                    for (Isle isle : big.isles().around(x, z)) {
+                        float up = (float) isle.height(x, z);
+                        if (up > beach) {
+                            addterrain.arches.Headland[] who = new addterrain.arches.Headland[1];
+                            float shaped = big.headlands().shape(up, x, z, who);
+                            System.out.printf("WHYSHAPED %d %d pools %.1f headland %.1f %s%n", x, z, big.tidePools().apply(up, x, z), shaped, who[0]);
+                            System.out.printf("WHYAFTER %d %d isle %.1f beach on it %.1f seabed on it %.1f shore %.1f coast now %.1f%n", x, z, up, big.beaches().apply(up, raw, x, z), big.seabedForTests(up, x, z),
+                                big.shore().distance(x, z), big.coastNowForTests().distance(x, z));
+                        }
+                    }
                     float bars = -99.0F;
                     String bar = "";
                     for (SandBar s : big.sandBars().around(x, z)) {

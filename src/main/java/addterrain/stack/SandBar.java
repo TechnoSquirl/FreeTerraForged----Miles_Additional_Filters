@@ -118,16 +118,19 @@ public final class SandBar {
    public double rock(double px, double pz) {
       double dx = px - this.islet[0], dz = pz - this.islet[1], a = this.islet[2], b = this.islet[3], cos = Math.cos(this.islet[4]), sin = Math.sin(this.islet[4]);
       double p = dx * cos + dz * sin, q = -dx * sin + dz * cos, r = Math.hypot(p / a, q / b), size = Math.min(a, b);
-      if (r > 1.6 + 8.0 / size) {
+      if (Math.hypot(p, q) > Math.max(a, b) * 1.3 + FOOT) {
          return Double.NEGATIVE_INFINITY;
       }
       double about = Math.max(1.0E-6, r), ca = p / a / about, sa = q / b / about;
       r /= 1.0 + 0.42 * ArchNoise.noise(this.seed + 11, 1.5 * ca, 1.5 * sa, 0.5) + 0.16 * ArchNoise.noise(this.seed + 12, 3.3 * ca, 3.3 * sa, 0.5);
-      double s = (1.0 - r) * size + 4.2 * ArchNoise.noise(this.seed + 13, px / 15.0, pz / 15.0, 0.4) + 0.8 * ArchNoise.noise(this.seed + 14, px / 6.0, pz / 6.0, 0.4);
+      double s = (r > 1.0 ? -Math.hypot(p, q) * (1.0 - 1.0 / r) : (1.0 - r) * size) + 4.2 * ArchNoise.noise(this.seed + 13, px / 15.0, pz / 15.0, 0.4) + 0.8 * ArchNoise.noise(this.seed + 14, px / 6.0, pz / 6.0, 0.4);
       if (s <= 0.0) {
          // fallen rock along its foot
          double heap = Math.max(0.0, ArchNoise.noise(this.seed + 15, px / 9.0, pz / 9.0, 0.3));
-         return s < -10.0 ? Double.NEGATIVE_INFINITY : -1.4 + 3.4 * heap + 0.55 * s;
+         // (on down to the floor however deep that lies: it broke off there, fourteen blocks sheer: world 70, 98757 -4707; far out on one side, short on another)
+         double runs = Math.max(0.3, Math.min(1.5, Math.exp(0.9 * ArchNoise.noise(this.seed + 18, px / 70.0, pz / 70.0, 0.4) + 0.35 * ArchNoise.noise(this.seed + 19, px / 27.0, pz / 27.0, 0.8) - 0.25)));
+         double e = -s * (runs + (1.0 - runs) * ArchNoise.smoothstep(30.0, 100.0, -s));
+         return -1.4 + 3.4 * heap * ArchNoise.smoothstep(14.0, 6.0, -s) - 0.55 * e - 0.003 * Math.min(e, 80.0) * Math.min(e, 80.0);
       }
       // one side a cliff, the other a slope one walks up; its top uneven
       double way = ca * Math.cos(this.islet[6]) + sa * Math.sin(this.islet[6]), steep = 1.1 + 3.4 * ArchNoise.smoothstep(-0.5, 0.5, way);

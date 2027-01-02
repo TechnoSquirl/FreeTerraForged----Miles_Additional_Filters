@@ -398,9 +398,9 @@ public final class CoastCliffs {
    /**
     * What the sea made of a place: how far in front of the cliff's edge it lies (under 0 behind it), how high the cliff stands there,
     * how far its foot is worn back, and how sheer its face is: these of the edge straight out from the place, so that no slumped
-    * stretch lies behind a sheer one; and where that edge lies (footX, footZ).
+    * stretch lies behind a sheer one; where that edge lies (footX, footZ); and how far the sea cuts in there (reach: to nothing at a stretch's ends).
     */
-   public record Place(double edge, double high, double under, double sheer, double worn, double footX, double footZ) {
+   public record Place(double edge, double high, double under, double sheer, double worn, double footX, double footZ, double reach) {
    }
 
    /**
@@ -438,7 +438,7 @@ public final class CoastCliffs {
             }
          }
       }
-      return new Place(e, at[2], this.under(fx, fz, at[2]) * ArchNoise.smoothstep(6.0, 18.0, at[1]), this.sheer(fx, fz), this.worn(fx, fz), fx, fz);
+      return new Place(e, at[2], this.under(fx, fz, at[2]) * ArchNoise.smoothstep(6.0, 18.0, at[1]), this.sheer(fx, fz), this.worn(fx, fz), fx, fz, Math.min(here[1], at[1]));
    }
 
    /** How far the outline is bent aside at most (blocks, before the noise's own share). */
@@ -528,8 +528,9 @@ public final class CoastCliffs {
       if (p == null) {
          return -99.0;
       }
-      double much = this.beach(p, x, z) * ArchNoise.smoothstep(-FACE + 4.0, -FACE + 30.0, p.edge) * Ledges.shallow(h);
-      double sand = Math.min(-0.5, this.floor(new Place(p.edge + 2.0 * s, p.high, p.under, p.sheer, p.worn, p.footX, p.footZ), x, z)) - down;
+      // (and running out where the stretch of cliffs ends: it stopped there along a line, eleven blocks sheer: world 70, 104523 -920)
+      double much = this.beach(p, x, z) * ArchNoise.smoothstep(-FACE + 4.0, -FACE + 30.0, p.edge) * Ledges.shallow(h) * ArchNoise.smoothstep(0.5, 14.0, p.reach);
+      double sand = Math.min(-0.5, this.floor(new Place(p.edge + 2.0 * s, p.high, p.under, p.sheer, p.worn, p.footX, p.footZ, p.reach), x, z)) - down;
       return much <= 0.0 || sand <= h ? -99.0 : h + (sand - h) * much;
    }
 

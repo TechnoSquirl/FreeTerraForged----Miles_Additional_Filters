@@ -117,7 +117,7 @@ Most of the longer ones bend or wind, and none climbs more than about 4 blocks.
 | **Dunes** | Only behind broad beaches (from 20 blocks, in full from 36), 8 to 64 blocks in from the water: two ridges about 6 to 7 high, grassed over behind the first, with gaps the wind has blown through. | `Beach Width`: narrow beaches lose them |
 | **Sand bars, spits, barrier islands** | Off some stretches of low coast, never in front of cliffs, mostly around 50 blocks out, with a shallow lagoon behind. They stand 1 to 3 blocks out of the water at most. | `Sand Bars` 0-2 |
 | **Tombolos** (a sand neck to a rock) | 640 x 640 squares with a low coast, 12% try for one. | `Sand Bars` 0-2 |
-| **Tide pools** | Rocky, not sandy, shores in water shallower than 6.5, with no cliff above. 96 x 96 squares, 60% try. A ragged shelf 1 to 2 blocks out of the water with pools in it. | No slider; `/at tidepools` finds them |
+| **Tide pools** | Rocky, not sandy, shores where cliffs or steep land stand close behind (9 or more blocks high within 30 blocks), in water shallower than 6.5. 96 x 96 squares, 48% try; before flat land only 1 in 20 of those. A rough, jagged shelf 1 to 4 blocks out of the water, 40 to 75 long, with large and small pools in it. Most carry 1 to 3 jagged rocks or one bigger one, and a few clumps of dried coral and moss. Its rock is the same as in the cliff behind it. | No slider; `/at tidepools` finds them |
 
 ### Rivers and waterfalls at the coast
 
@@ -142,8 +142,9 @@ All of it lies within about 190 blocks of the shore, and is part of **Additional
 | Feature | Where and when it appears | Customize |
 |---|---|---|
 | **Depth follows the land** | Before high land (begins at 13, in full at 46) the floor falls 7 to 16 blocks deeper, soon after the shore. Before flat land and beaches it stays shallow for longer. | `Sea Floor Slope` 0.5-2 |
+| **Feet of rocks and headlands** | Every headland, stack and rocky islet runs out under water, worn by channels and banks. Some feet are short and steep (about 10 blocks), others long and smooth (60 blocks), often on two sides of the same rock. Over a deep floor they go down steeper. | none |
 | **Ledges, hollows, channels, boulders** | Rugged stretches, mostly off cliffs, in water deeper than 2.5. | `Ledges And Reefs` 0-2 |
-| **Lagoon and reef** | Sandy stretches in warm seas (from 0.3, in full at 0.5). The lagoon is about 6 deep, the reef around 80 blocks out, with gaps in it. | `Ledges And Reefs` 0-2 |
+| **Lagoon and reef** | Sandy stretches in warm seas (from 0.3, in full at 0.5). The lagoon is about 6 deep, the reef around 80 blocks out, with gaps in it. Less and less of it where the floor was deeper than 20, none from 62. | `Ledges And Reefs` 0-2 |
 | **Sand on rock** | More in calm shallow water and on gentle slopes, less on steep ones and off mountains. | none |
 | **Flooded caves** | At the foot of underwater rises of more than 3.5 blocks, or as holes in rocky floor, 2 to 24 deep. 56 x 56 squares, 42% try. | `Underwater Caves` 0-3 |
 | **Corals** | Warm seas only (from 0.3), 3 to 26 deep, most on reefs and rocky floor. | `Corals` 0-3 |

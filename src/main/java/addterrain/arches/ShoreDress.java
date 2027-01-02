@@ -99,6 +99,11 @@ final class ShoreDress {
          }
       }
       for (int i = 0; i < 256; i++) {
+         if (top[i] != Integer.MIN_VALUE) {
+            this.likeTheCliff(this.x0 + (i & 15), this.z0 + (i >> 4), top[i]);
+         }
+      }
+      for (int i = 0; i < 256; i++) {
          if (rocky[i] > 0.35) {
             set[2] += this.foot(this.x0 + (i & 15), this.z0 + (i >> 4));
          }
@@ -111,9 +116,29 @@ final class ShoreDress {
       for (int i = 0; i < 256; i++) {
          if (rocky[i] > 0.35 && top[i] != Integer.MIN_VALUE) {
             this.grown(this.x0 + (i & 15), this.z0 + (i >> 4), top[i]);
+            this.dried(this.x0 + (i & 15), this.z0 + (i >> 4), top[i]);
          }
       }
       return set;
+   }
+
+   /**
+    * The low rock of a shore, tide pools and ledges, where it is black basalt: some mods lay rock by biome, and a beach's was black under
+    * a grey cliff, a line between two stones along the shore (the user, world 70, 100988 -2600: "should use the local stone color"). It is
+    * worn out of that cliff, so it gets the cliffs' greys.
+    */
+   private void likeTheCliff(int x, int z, int top) {
+      if (this.big.bedsFrom(x, z, top - this.seaY) <= 0) {
+         return;
+      }
+      for (int y = top; y > top - 30; y--) {
+         BlockState is = this.get(x, y, z);
+         if (is.is(Blocks.SMOOTH_BASALT) || is.is(Blocks.BASALT) || is.is(Blocks.BLACKSTONE)) {
+            this.set(x, y, z, addterrain.rock.RockFaces.grey(this.big.rockBeds(), x, y, z));
+         } else if (y < top - 3) {
+            return;
+         }
+      }
    }
 
    /** The top block of the shore's floor in a column as it stands (under what hangs over it), or Integer.MIN_VALUE. */
@@ -250,6 +275,28 @@ final class ShoreDress {
       this.set(x, top, z, Blocks.WATER.defaultBlockState());
       this.set(x, top - 1, z, this.cold || ArchNoise.unit(SEED + 8, x, z) < 0.5 ? this.wet(rock, x, top - 1, z) : ArchNoise.unit(SEED + 9, x, z) < 0.5 ? this.coral(x, z).defaultBlockState() : Blocks.MOSSY_COBBLESTONE.defaultBlockState());
       return 1;
+   }
+
+   /** Dead coral dried out on the rock between the tide pools, in small clumps near the water (the user, world 70). */
+   private void dried(int x, int z, int top) {
+      addterrain.stack.TidePools pools = this.big.tidePools();
+      if (this.cold || pools == null || top < this.seaY || !pools.rockAt(x, z, top - this.seaY)) {
+         return;
+      }
+      int y = top;
+      while (y < top + 8 && !open(this.get(x, y + 1, z))) {
+         y++;
+      }
+      BlockState on = this.get(x, y, z);
+      if (y <= this.seaY || y > this.seaY + 6 || !this.get(x, y + 1, z).isAir() || !on.isCollisionShapeFullBlock(this.chunk, this.at.set(x, y, z))) {
+         return;
+      }
+      double n = ArchNoise.noise(SEED + 14, x / 4.2, z / 4.2, 0.4), m = ArchNoise.unit(SEED + 15, x, z);
+      if (n > 0.36 && m < 0.5) {
+         this.set(x, y, z, this.coral(x, z).defaultBlockState());
+      } else if (n > 0.24 && m > 0.82) {
+         this.set(x, y + 1, z, FANS[(int) (5.0 * ArchNoise.unit(SEED + 16, x, z))].defaultBlockState().setValue(BlockStateProperties.WATERLOGGED, false));
+      }
    }
 
    /** What grows on the wet rock of a column: sea pickles and dead coral under the water, a little moss over it. */

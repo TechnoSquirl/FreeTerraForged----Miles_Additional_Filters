@@ -1,5 +1,5 @@
 {
-  "feature": "wythers:vegetation/tree/pandanus",
+  "feature": "minecraft:jungle_bush",
   "placement": [
     {
       "type": "minecraft:block_predicate_filter",

@@ -34,6 +34,10 @@ class BiomePackTest {
     void everyBiomeWePlaceIsInThePack() throws Exception {
         for (String id : WythersPatches.ids()) {
             String[] k = id.split(":");
+            // (biomes made from William Wythers' mod are not in the published source: built without them, the places they had keep their own biome)
+            if (k[0].equals("wythers") && !Files.isDirectory(root().resolve("data/wythers/worldgen/biome"))) {
+                continue;
+            }
             assertTrue(Files.isRegularFile(root().resolve("data/" + k[0] + "/worldgen/biome/" + k[1] + ".json")), id);
         }
     }

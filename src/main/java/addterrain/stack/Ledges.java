@@ -37,12 +37,13 @@ public final class Ledges {
       // (broad beds and narrow ones)
       double f = w / BED + 1.35 * ArchNoise.noise(this.seed + 9, w / 45.0, 0.5, 0.0), bed = Math.floor(f), t = f - bed;
       // a bed rises over most of its breadth and breaks off; each its own height, here whole and there gone
-      double ridge = t < 0.78 ? t / 0.78 : (1.0 - t) / 0.22, along = -x * this.sin + z * this.cos;
-      // (soft beds are gone altogether)
-      double hard = ArchNoise.unit(this.seed + 5, (int) bed, 0), whole = hard < 0.45 ? 0.12 : 0.62 + 0.38 * (hard - 0.45) / 0.55, broken = ArchNoise.smoothstep(-0.5, 0.0, ArchNoise.noise(this.seed + 6, along / 17.0, bed * 3.7, 0.5));
+      double ridge = t < 0.64 ? t / 0.64 : (1.0 - t) / 0.36, along = -x * this.sin + z * this.cos;
+      // (soft beds are gone altogether; the hard ones are worn through every few steps, or one ran as a thin rib for hundreds of blocks: world 70, 101000 -2569)
+      double hard = ArchNoise.unit(this.seed + 5, (int) bed, 0), whole = hard < 0.34 ? 0.12 : 0.64 + 0.36 * (hard - 0.34) / 0.66, broken = ArchNoise.smoothstep(-0.56, -0.1, ArchNoise.noise(this.seed + 6, along / 15.0, bed * 3.7, 0.5))
+         * ArchNoise.smoothstep(0.0, 0.24, Math.abs(ArchNoise.noise(this.seed + 10, along / 25.0, bed * 1.9, 0.1)));
       double base = 0.3 - 0.085 * Math.max(0.0, o) - 0.7 * Math.max(0.0, o - OUT);
       // (on their way down to the deep the beds sink into the rubble at their foot)
-      ridge *= ArchNoise.smoothstep(OUT + 34.0, OUT, o);
+      ridge *= ArchNoise.smoothstep(OUT + 34.0, OUT, o) * (1.0 - 0.45 * ArchNoise.smoothstep(12.0, 42.0, o));
       return base - 1.1 + 4.9 * ridge * whole * broken + 0.5 * ArchNoise.noise(this.seed + 7, x / 4.0, z / 4.0, 0.2);
    }
 
@@ -53,6 +54,11 @@ public final class Ledges {
 
    /** The floor with the rock on it (blocks over the sea; much: 0 to 1). Rock is worn into a floor that is shallow already: none of it over the deep. */
    static float on(float floor, double rock, double much) {
-      return rock <= floor ? floor : (float) (floor + (rock - floor) * much * shallow(floor));
+      if (rock <= floor) {
+         return floor;
+      }
+      // (over a floor that lies deep close in it follows that down, or where a stretch of ledges begins a wall stood)
+      double up = rock - floor, by = up <= 4.0 ? up : 4.0 + 5.0 * (1.0 - Math.exp(-(up - 4.0) / 8.0));
+      return (float) (floor + by * much * shallow(floor));
    }
 }

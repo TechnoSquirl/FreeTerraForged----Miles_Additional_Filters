@@ -87,6 +87,30 @@ class SandBarsTest {
    }
 
    @Test
+   @DisplayName("The islet's rock runs down under the water to a deep floor as a slope (world 70, 98757 -4707: fourteen blocks sheer)")
+   void isletsFoot() {
+      SandBars bars = new SandBars(5L, SandBarsTest::raw, this.shore, (x, z) -> false);
+      int n = 0, walls = 0;
+      for (int gz = 0; gz < 60; gz++) {
+         for (int gx = -1; gx <= 0; gx++) {
+            for (SandBar b : bars.square(gx, gz)) {
+               for (int z = (int) b.islet[1] - 110; z < b.islet[1] + 110; z += 2) {
+                  for (int x = (int) b.islet[0] - 110; x < b.islet[0] + 110; x++) {
+                     double h = Math.max(-34.0, b.rock(x, z)), to = Math.max(-34.0, b.rock(x + 1, z));
+                     if (Math.max(h, to) < -2.0 && h != to) {
+                        n++;
+                        walls += Math.abs(h - to) > 2.5 ? 1 : 0;
+                     }
+                  }
+               }
+            }
+         }
+      }
+      System.out.printf("islets' rock under water: %d walls of %d places%n", walls, n);
+      assertTrue(n > 5000 && walls * 1000 < n, walls + " walls of " + n);
+   }
+
+   @Test
    @DisplayName("Under the water the sand falls away in a slope on every side, round its ends too, down to the deep: nowhere a wall (world 59, 108854 -864)")
    void slopesOnEverySide() {
       SandBars bars = new SandBars(5L, SandBarsTest::raw, this.shore, (x, z) -> false);

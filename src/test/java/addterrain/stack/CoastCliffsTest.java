@@ -661,4 +661,25 @@ class CoastCliffsTest {
       System.out.printf("cliff coasts by the slider: %.2f %.2f %.2f %.2f%n", share[0], share[1], share[2], share[3]);
       assertTrue(share[0] == 0.0 && share[2] > 1.25 * share[1] && share[3] > 1.15 * share[2], "the slider does too little");
    }
+
+   @Test
+   @DisplayName("Where a stretch of cliffs ends the beach under the water runs out, it does not stop along a line (world 70, 104523 -920: eleven blocks sheer)")
+   void noLineInTheSea() {
+      int n = 0, steps = 0;
+      double most = 0.0;
+      for (int x : new int[] {5, 9, 14, 20}) {
+         double before = Double.NaN;
+         for (int z = 0; z < 60000; z++) {
+            double h = raw(x, z), to = Math.max(h, this.cliffs.shallows(RAW, x, h, x, z));
+            if (!Double.isNaN(before)) {
+               n++;
+               steps += Math.abs(to - before) > 1.5 ? 1 : 0;
+               most = Math.max(most, Math.abs(to - before));
+            }
+            before = to;
+         }
+      }
+      System.out.printf("beaches under the water along the coast: %d steps of %d, the greatest %.1f%n", steps, n, most);
+      assertTrue(steps * 20000 < n && most < 2.5, steps + " steps, the greatest " + most);
+   }
 }

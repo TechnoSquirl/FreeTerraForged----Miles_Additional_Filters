@@ -203,4 +203,49 @@ class SeaFloorTest {
         }
         assertTrue(all > 300 && same > 0.72 * all, same + " of " + all);
     }
+
+    @Test
+    @DisplayName("going down past sixty deep the floor has no step: its ledges run out (world 70, 100951 -2238)")
+    void noStepInTheDeep() {
+        SeaFloor rocky = new SeaFloor(5L, 1.6, (x, z) -> 0.0, (x, z) -> 1.0);
+        int steep = 0, n = 0;
+        double most = 0.0;
+        for (int z = 0; z < 9000; z += 30) {
+            double before = Double.NaN;
+            for (int x = 60; x < 200; x++) {
+                double is = rocky.apply(-30.0 - 0.35 * (x - 60), -x, x, z);
+                if (!Double.isNaN(before)) {
+                    n++;
+                    steep += Math.abs(is - before) > 2.5 ? 1 : 0;
+                    most = Math.max(most, Math.abs(is - before));
+                }
+                before = is;
+            }
+        }
+        System.out.printf("SEAFLOOR down to the deep: %d of %d steps over 2.5, the greatest %.1f%n", steep, n, most);
+        assertTrue(steep == 0, steep + " steps, the greatest " + most);
+    }
+
+    @Test
+    @DisplayName("No reef is built up out of the deep: where the floor falls off before it, it runs out (nine hundred blocks of wall, a world of seed 77)")
+    void noReefOutOfTheDeep() {
+        SeaFloor sandy = new SeaFloor(5L, 1.6, (x, z) -> 1.0, (x, z) -> 0.0);
+        int steep = 0, n = 0;
+        double most = 0.0, up = 0.0;
+        for (int z = 0; z < 9000; z += 30) {
+            double before = Double.NaN;
+            for (int x = 20; x < 200; x++) {
+                double floor = -6.0 - 0.9 * Math.max(0.0, x - 40), is = sandy.apply(floor, -x, x, z);
+                up = Math.max(up, sandy.reefs(x, z) > 0.5 && floor < -66.0 ? is - floor : 0.0);
+                if (!Double.isNaN(before)) {
+                    n++;
+                    steep += Math.abs(is - before) > 3.0 ? 1 : 0;
+                    most = Math.max(most, Math.abs(is - before));
+                }
+                before = is;
+            }
+        }
+        System.out.printf("SEAFLOOR reefs before the deep: %d of %d steps over 3, the greatest %.1f, %.1f up out of the deep%n", steep, n, most, up);
+        assertTrue(steep * 1000 < n && up < 2.0, steep + " steps, the greatest " + most + ", " + up + " up");
+    }
 }

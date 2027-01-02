@@ -1,5 +1,5 @@
 {
-  "feature": "wythers:vegetation/tree/ancient_dark_oak",
+  "feature": "minecraft:mangrove",
   "placement": [
     {
       "type": "minecraft:block_predicate_filter",
@@ -18,7 +18,11 @@
           {
             "type": "minecraft:matching_blocks",
             "blocks": [
-              "minecraft:air"
+              "minecraft:air",
+              "minecraft:short_grass",
+              "minecraft:fern",
+              "minecraft:leaf_litter",
+              "minecraft:moss_carpet"
             ]
           }
         ]

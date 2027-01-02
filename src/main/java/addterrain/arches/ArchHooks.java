@@ -584,9 +584,31 @@ public final class ArchHooks {
    public static void bedsStart(GeneratorContext context, ChunkAccess chunk) {
       int[] top = addterrain.rocks.DesertRocks.bedTops(rocks(context, chunk), bedTops(near(context, chunk), chunk.getPos().getMinBlockX(), chunk.getPos().getMinBlockZ()),
          chunk.getPos().getMinBlockX(), chunk.getPos().getMinBlockZ());
+      top = shoreBeds(context, chunk, top);
       if (top != null) {
          BEDS.set(new Beds(chunk, top));
       }
+   }
+
+   /** The same for the low rock of the shores, tide pools and ledges: it is worn out of the land behind it and has that land's beds. */
+   private static int[] shoreBeds(GeneratorContext context, ChunkAccess chunk, int[] top) {
+      addterrain.stack.BigPass big = SeaArches.of(context) == null ? null : addterrain.stack.BigPass.of(context);
+      if (big == null || big.shore() == null) {
+         return top;
+      }
+      int x0 = chunk.getPos().getMinBlockX(), z0 = chunk.getPos().getMinBlockZ(), water = SeaArches.of(context).seaY() + 1;
+      if (Math.abs(big.shore().distance(x0 + 8, z0 + 8)) > 110.0F) {
+         return top;
+      }
+      ArchFill.Ground ground = ground(context);
+      for (int i = 0; i < 256; i++) {
+         int x = x0 + (i & 15), z = z0 + (i >> 4), from = big.bedsFrom(x, z, ground.top(x, z) - water + 1);
+         if (from > 0) {
+            top = top == null ? new int[256] : top;
+            top[i] = Math.max(top[i], water + from);
+         }
+      }
+      return top;
    }
 
    public static void bedsEnd() {

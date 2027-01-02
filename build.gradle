@@ -38,9 +38,14 @@ processResources {
     filesMatching("META-INF/neoforge.mods.toml") { expand "version": project.version }
 }
 
-test { useJUnitPlatform() }
+// (a fresh JVM now and then: the worlds the tests make would fill its memory)
+test { useJUnitPlatform(); forkEvery = 20 }
 
 // What is made from other mods' files may not be published: kept outside git (as under src/main/resources), built into the jar where present.
 // local/wwoo: William Wythers' Overhauled Overworld's own files and the biomes adapted from it; local/still_life: the two karst biomes, adapted
 // from Still Life's. Without them the mod works the same, and those biomes are left out.
 sourceSets.main.resources.srcDirs 'local/wwoo', 'local/still_life'
+// (the karst's trees are that mod's too: vanilla ones stand in for them where it is missing)
+if (!file('local/wwoo').directory) {
+    sourceSets.main.resources.srcDir 'src/standins/resources'
+}

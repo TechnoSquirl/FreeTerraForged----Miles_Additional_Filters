@@ -1,5 +1,5 @@
 {
-  "feature": "wythers:vegetation/tree/jungle_mangrove",
+  "feature": "minecraft:jungle_tree",
   "placement": [
     {
       "type": "minecraft:block_predicate_filter",
@@ -18,11 +18,7 @@
           {
             "type": "minecraft:matching_blocks",
             "blocks": [
-              "minecraft:air",
-              "minecraft:short_grass",
-              "minecraft:fern",
-              "minecraft:leaf_litter",
-              "minecraft:moss_carpet"
+              "minecraft:air"
             ]
           }
         ]

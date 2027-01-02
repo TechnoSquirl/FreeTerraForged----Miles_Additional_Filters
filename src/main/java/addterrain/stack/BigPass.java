@@ -412,6 +412,14 @@ public final class BigPass implements CellPopulator {
         }
     }
 
+    float seabedForTests(float to, float x, float z) {
+        return this.seabed(to, x, z);
+    }
+
+    Shore coastNowForTests() {
+        return this.coastNow;
+    }
+
     RiverMouths.Land finishedForTests() {
         return this::finished;
     }
@@ -604,7 +612,8 @@ public final class BigPass implements CellPopulator {
         CoastCliffs.Place p = this.cliffsMade.place(this.rawLand, x, z);
         double out = -d, sandy = this.beachesMade.sandy(x, z);
         if (p != null) {
-            double near = addterrain.arches.ArchNoise.smoothstep(-CoastCliffs.FACE + 4.0, -CoastCliffs.FACE + 30.0, p.edge());
+            // (less and less toward the end of the stretch of cliffs, as its beach)
+            double near = addterrain.arches.ArchNoise.smoothstep(-CoastCliffs.FACE + 4.0, -CoastCliffs.FACE + 30.0, p.edge()) * addterrain.arches.ArchNoise.smoothstep(0.5, 26.0, p.reach());
             out += near * Math.max(0.0, p.edge() + Math.abs(d));
             sandy += (this.cliffsMade.beach(p, x, z) - sandy) * near;
         }
@@ -619,10 +628,27 @@ public final class BigPass implements CellPopulator {
 
     /** Whether the ground at a place is the bare rock of a rocky shore (height: over the sea). */
     public boolean ledgeAt(int x, int z, int height) {
-        if (height <= 3 && height > -12 && this.cliffs() != null && this.poolsMade.rock(x, z) > height - 1.5) {
+        if (height <= 9 && height > -12 && this.cliffs() != null && this.poolsMade.rock(x, z) > height - 1.5) {
             return true;
         }
-        return height <= 6 && height > -9 && this.cliffs() != null && this.ledges(height - 1.6F, x, z) > height - 1.5F && this.ledges(-9.0F, x, z) > height - 1.5F;
+        return height <= 6 && height > -9 && this.cliffs() != null && this.ledges(height - 1.6F, x, z) > height - 1.5F && this.ledges(height - 4.0F, x, z) > height - 1.5F;
+    }
+
+    /**
+     * How high the land stands that the low rock of a shore is worn out of (blocks over the sea; 0 where there is none): its beds run on
+     * level into it. By its own height the rock had another stone than the cliff over it, white before a grey one (the user, world 70,
+     * 101340 -1123).
+     */
+    public int bedsFrom(int x, int z, int height) {
+        if (this.cliffs() == null || height > 9 || height < -11 || Math.abs(this.shoreMade.distance(x, z)) > 120.0F) {
+            return 0;
+        }
+        double behind = this.poolsMade.landBehind(x, z, height);
+        if (behind <= 0.0 && this.ledgeAt(x, z, height)) {
+            CoastCliffs.Place p = this.cliffsMade.place(this.rawLand, x, z);
+            behind = p == null || p.edge() < -p.under() ? 0.0 : p.high();
+        }
+        return (int) Math.round(behind);
     }
 
     /** The cliff coasts, where the world has the sea arches (they come with them). */

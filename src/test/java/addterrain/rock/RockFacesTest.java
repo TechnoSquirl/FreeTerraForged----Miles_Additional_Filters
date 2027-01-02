@@ -214,4 +214,20 @@ class RockFacesTest {
          }
       }
    }
+
+   @Test
+   @DisplayName("Rock that has to match a grey cliff is grey, in beds, in a world without beds plain stone (the user, world 70: black basalt pools under a grey cliff)")
+   void greys() {
+      RockBeds beds = new RockBeds(3L);
+      Map<net.minecraft.world.level.block.Block, Integer> seen = new HashMap<>();
+      for (int y = -10; y < 90; y++) {
+         for (int x = 0; x < 200; x += 7) {
+            BlockState s = RockFaces.grey(beds, x, y, 3 * x);
+            assertTrue(s.is(Blocks.STONE) || s.is(Blocks.ANDESITE) || s.is(Blocks.TUFF) || s.is(Blocks.DEEPSLATE) || s.is(Blocks.DIORITE), s.toString());
+            seen.merge(s.getBlock(), 1, Integer::sum);
+         }
+      }
+      assertTrue(seen.size() >= 3 && seen.containsKey(Blocks.STONE), seen.toString());
+      assertTrue(RockFaces.grey(null, 1, 2, 3).is(Blocks.STONE));
+   }
 }

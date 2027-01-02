@@ -1167,22 +1167,25 @@ class HeadlandsTest {
             }
          }
       }
-      // nor at the edge of the box it is made in
+      // nor at the edge of the box it is made in, whatever the floor there
       int cut = 0, edge = 0;
-      for (Found f : some(h -> true, 30)) {
-         for (int z = f.h.minZ; z <= f.h.maxZ; z++) {
-            edge += 2;
-            cut += f.h.u(f.h.minX, z) > 2.0 && f.h.height(f.h.minX, z, -13.0) > -12.0 ? 1 : 0;
-            cut += f.h.u(f.h.maxX, z) > 2.0 && f.h.height(f.h.maxX, z, -13.0) > -12.0 ? 1 : 0;
-         }
-         for (int x = f.h.minX; x <= f.h.maxX; x++) {
-            edge += 2;
-            cut += f.h.u(x, f.h.minZ) > 2.0 && f.h.height(x, f.h.minZ, -13.0) > -12.0 ? 1 : 0;
-            cut += f.h.u(x, f.h.maxZ) > 2.0 && f.h.height(x, f.h.maxZ, -13.0) > -12.0 ? 1 : 0;
+      for (double floor : new double[] {-13.0, -18.0, -25.0, -34.0}) {
+         for (Found f : some(h -> true, 30)) {
+            int x0 = f.h.minX - f.h.down, x1 = f.h.maxX + f.h.down, z0 = f.h.minZ - f.h.down, z1 = f.h.maxZ + f.h.down;
+            for (int z = z0; z <= z1; z++) {
+               edge += 2;
+               cut += f.h.u(x0, z) > 2.0 && f.h.height(x0, z, floor) > floor + 1.0 ? 1 : 0;
+               cut += f.h.u(x1, z) > 2.0 && f.h.height(x1, z, floor) > floor + 1.0 ? 1 : 0;
+            }
+            for (int x = x0; x <= x1; x++) {
+               edge += 2;
+               cut += f.h.u(x, z0) > 2.0 && f.h.height(x, z0, floor) > floor + 1.0 ? 1 : 0;
+               cut += f.h.u(x, z1) > 2.0 && f.h.height(x, z1, floor) > floor + 1.0 ? 1 : 0;
+            }
          }
       }
       System.out.printf("headlands' feet: %d of %d places at their boxes' edges cut off%n", cut, edge);
-      assertTrue(cut * 200 < edge, cut + " places cut off at the box of " + edge);
+      assertTrue(cut * 2000 < edge, cut + " places cut off at the box of " + edge);
       System.out.printf("headlands' feet: %d walls of %d places under water%n", walls, places);
       assertTrue(walls * 400 < places, walls + " walls of " + places);
    }
@@ -1263,5 +1266,77 @@ class HeadlandsTest {
    private static double floorAt(Headland h, double u, double v) {
       int[] p = h.place(u, v);
       return Math.max(-2.7, h.height(p[0], p[1], -2.7));
+   }
+
+   @Test
+   @DisplayName("Its foot runs on down as a slope to a deep floor too: no wall far under the water (world 70, 101002 -2260: twenty-two blocks sheer)")
+   void footToTheDeep() {
+      for (double floor : new double[] {-25.0, -55.0}) {
+         int n = 0, walls = 0;
+         double most = 0.0;
+         for (Found f : some(h -> true, 14)) {
+            for (int z = f.h.minZ - 90; z <= f.h.maxZ + 90; z += 3) {
+               for (int x = f.h.minX - 90; x <= f.h.maxX + 90; x++) {
+                  // (no floor lies so deep right off the coast)
+                  if (f.h.u(x, z) < Math.max(8.0, -0.5 * floor)) {
+                     continue;
+                  }
+                  double a = f.h.raised(x, z, floor), b = f.h.raised(x + 1, z, floor), c = f.h.raised(x, z + 1, floor), d = Math.max(Math.abs(a - b), Math.abs(a - c));
+                  if (Math.max(a, Math.max(b, c)) < -6.0 && Math.min(a, Math.min(b, c)) < Math.max(a, Math.max(b, c))) {
+                     n++;
+                     walls += d > 4.0 ? 1 : 0;
+                     if (d > 4.0 && walls % 60 == 1) {
+                        System.out.printf("headlands' walls: from %.1f to %.1f %.1f, %s %d stacks: %s%n", a, b, c, f.h.kind, f.h.stacks.length, f.h.where(x, z));
+                     }
+                     most = Math.max(most, d);
+                  }
+               }
+            }
+         }
+         System.out.printf("headlands over a floor %.0f deep: %d walls of %d places, the greatest %.1f%n", -floor, walls, n, most);
+         assertTrue(n > 5000 && walls * 1000 < n && most < 8.0, walls + " walls of " + n + ", the greatest " + most);
+      }
+   }
+
+   @Test
+   @DisplayName("No ring of one breadth round them: here their foot runs far out and smooth, there it is short, and it is worn (the user, world 70, 101015 -1579)")
+   void feetVary() {
+      List<Double> out = new ArrayList<>();
+      double around = 0.0, rough = 0.0;
+      int stacks = 0;
+      for (Found f : some(h -> h.stacks.length > 0, 60)) {
+         Headland.Stack k = f.h.stacks[f.h.stacks.length - 1];
+         double least = 1.0E9, most = 0.0;
+         double sum = 0.0, squares = 0.0;
+         int m = 0;
+         for (double t = -1.4; t <= 1.41; t += 0.1) {
+            double from = -1.0, to = -1.0;
+            for (double r = 0.0; r < 130.0 && to < 0.0; r += 0.5) {
+               double u = k.u() + r * Math.cos(t), v = k.v() + r * Math.sin(t);
+               int[] p = f.h.place(u, v);
+               double h = f.h.raised(p[0], p[1], -12.0);
+               from = h > -1.5 ? r : from;
+               to = h < -11.0 ? r : -1.0;
+            }
+            if (from >= 0.0 && to > 0.0) {
+               out.add(to - from);
+               least = Math.min(least, to - from);
+               most = Math.max(most, to - from);
+               sum += to - from;
+               squares += (to - from) * (to - from);
+               m++;
+            }
+         }
+         if (m > 10) {
+            stacks++;
+            around += most / Math.max(4.0, least);
+            rough += Math.sqrt(Math.max(0.0, squares / m - sum * sum / m / m)) / (sum / m);
+         }
+      }
+      out.sort(null);
+      double low = out.get(out.size() / 10), mid = out.get(out.size() / 2), high = out.get(9 * out.size() / 10);
+      System.out.printf("stacks' feet: %d stacks, %.0f, %.0f and %.0f blocks out (a tenth, half, nine tenths), %.1f times as far on one side as on another, uneven by %.2f%n", stacks, low, mid, high, around / stacks, rough / stacks);
+      assertTrue(low > 6.0 && high > 3.0 * low && high > 35.0, low + " " + mid + " " + high);
+      assertTrue(around / stacks > 2.0, "rings: " + around / stacks);
    }
 }

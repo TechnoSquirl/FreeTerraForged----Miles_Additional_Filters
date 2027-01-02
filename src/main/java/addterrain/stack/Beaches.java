@@ -100,14 +100,15 @@ public final class Beaches {
 
    /** The land's height (blocks over the sea) with its shore sloping into the water, given it (h) and the raw land there (raw). */
    public float apply(float h, float raw, double x, double z) {
-      if (h > HIGHEST || h < -40.0F || raw > 0.0F && h <= 0.0F) {
+      if (h > HIGHEST || h < -52.0F || raw > 0.0F && h <= 0.0F) {
          return h;
       }
       double[] at = this.read(x, z);
       if (at == null) {
          return h;
       }
-      double d = at[0], much = at[1] * ArchNoise.smoothstep(this.far, this.far - 20.0, d);
+      // (to nothing before it is so far from the shore that no tile is made: round a speck the shore leaves out it ended at a tile's edge)
+      double last = this.far + 2 * Shore.STEP, d = at[0], much = at[1] * ArchNoise.smoothstep(this.far, this.far - 20.0, d) * ArchNoise.smoothstep(last, last - 24.0, Math.abs(this.shore.distance(x, z)));
       if (much <= 0.0) {
          return h;
       }
@@ -125,7 +126,8 @@ public final class Beaches {
          double dune = this.dunes.height(d, x, z) * ArchNoise.smoothstep(0.7, 0.95, at[1]);
          return dune <= 0.0 ? h : (float) (h + dune * ArchNoise.smoothstep(6.5, 4.0, h));
       }
-      much *= Ledges.shallow(h);
+      // (to nothing over a longer way than rock: where the land falls off steeply the beach broke off: world 70, 104818 -882)
+      much *= ArchNoise.smoothstep(-52.0, -8.0, h);
       double to = smoothMax(h, -this.deep(d, sandy, x, z), 2.0);
       return (float) Math.max(h, Math.min(-LEAST_DEEP, h + (to - h) * much));
    }

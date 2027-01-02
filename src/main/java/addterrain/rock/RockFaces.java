@@ -133,6 +133,12 @@ public final class RockFaces {
       return kin().containsKey(state.getBlock());
    }
 
+   /** The grey of a place in beds of plain stone (beds: null where the world has none), for rock that has to match the cliff over it. */
+   public static BlockState grey(@org.jetbrains.annotations.Nullable RockBeds beds, int x, int y, int z) {
+      BlockState bed = beds == null ? null : kin().get(Blocks.STONE)[beds.at(x, y, z, 0.0).ordinal()];
+      return bed == null ? Blocks.STONE.defaultBlockState() : bed;
+   }
+
    /** The chalk, marl or flint of a place on a plain face. */
    static BlockState chalk(RockBeds beds, Chalk chalk, int x, int y, int z) {
       return CHALK[chalk.at(beds, x, y, z, 0.0).ordinal()];

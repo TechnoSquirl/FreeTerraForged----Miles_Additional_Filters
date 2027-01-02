@@ -1,5 +1,5 @@
 {
-  "feature": "wythers:vegetation/tree/jungle_mangrove",
+  "feature": "minecraft:mangrove",
   "placement": [
     {
       "type": "minecraft:block_predicate_filter",
